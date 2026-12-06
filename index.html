@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>浅草ビューホテル デジタルアーカイブ（社内閲覧用・デモ版）</title>
+<style>
+:root{
+  /* 本館：紺と金茶／アネックス六区：墨とシャンパンゴールド（公式サイトの色合いに合わせた） */
+  --sumi:#222222; --kon:#0f2540; --kon2:#1f3c5f; --kin:#897d55; --kin-l:#e9e4d2; --kin-d:#6f6443;
+  --champ:#beab7b; --champ-l:#f3eedf;
+  --washi:#f3f3ed; --line:#dcdad0; --ink:#0f2540; --sub:#5f6470; --white:#fff; --shu:#9b3b2a;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --washi-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--washi) var(--washi-tex);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--kon2)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+.notice{background:var(--sumi);color:var(--kin-l);text-align:center;font-size:12.5px;padding:6px 10px;letter-spacing:.08em}
+header{background:var(--kon);color:#fff}
+.hwrap{max-width:1160px;margin:0 auto;padding:22px 28px 0}
+.brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mon{width:46px;height:46px;border:1px solid var(--kin);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);color:var(--kin-l);font-size:20px;flex:none}
+.brand .en{font-family:var(--serif);font-size:11px;letter-spacing:.35em;color:var(--kin)}
+.brand h1{font-family:var(--serif);font-weight:500;font-size:25px;margin:0;letter-spacing:.14em;line-height:1.4}
+.brand .sub{color:#c8cdd6;font-size:13px;margin-left:auto}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{color:#d6dbe4;text-decoration:none;padding:12px 18px 13px;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap;letter-spacing:.08em;font-family:var(--serif)}
+nav a.on{color:#fff;border-bottom-color:var(--kin);background:rgba(255,255,255,.06)}
+nav a:hover{color:#fff}
+main{max-width:1160px;margin:0 auto;padding:34px 28px 70px}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:6px;letter-spacing:.1em}
+h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 8px;letter-spacing:.12em}
+h2:after{content:"";display:block;width:44px;height:1px;background:var(--kin);margin-top:12px}
+h2+p.lead,.lead{color:var(--sub);margin:12px 0 26px}
+h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:36px 0 14px;letter-spacing:.1em}
+.page{display:none}.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+/* home */
+.hero{position:relative;background:radial-gradient(ellipse at 80% 0%,#2a4a72 0%,var(--kon) 60%);color:#fff;padding:60px 52px;margin-bottom:38px;border-radius:18px;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:var(--washi-tex);opacity:.08;pointer-events:none}
+.hero .en{font-family:var(--serif);color:var(--kin);letter-spacing:.35em;font-size:12px}
+.hero h2{font-size:31px;letter-spacing:.16em}.hero h2:after{display:none}
+.hero p{color:#d9dee7;margin:4px 0 26px}
+.search{display:flex;gap:10px;max-width:720px}
+.search input{flex:1;padding:15px 18px;font-size:16px;border:0;border-radius:6px;font-family:inherit}
+.btn{background:var(--kin);color:#fff;border:1px solid var(--kin);border-radius:6px;padding:12px 22px;font-size:15px;cursor:pointer;font-family:inherit;letter-spacing:.08em;transition:.15s;min-height:44px}
+.btn:hover{background:var(--kin-d);border-color:var(--kin-d)}
+.btn.ghost{background:#fff;color:var(--kon);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--kin);background:#fffdf8}
+.btn.sm{padding:6px 14px;font-size:13.5px;min-height:36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:26px 24px 22px;cursor:pointer;transition:.2s;position:relative}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--kin);transform:scaleX(0);transform-origin:left;transition:.25s}
+.card:hover{box-shadow:0 8px 24px rgba(22,35,59,.08)}.card:hover:before{transform:scaleX(1)}
+.card .num{font-family:var(--serif);color:var(--kin);font-size:13px;letter-spacing:.2em}
+.card .k{font-family:var(--serif);font-size:21px;color:var(--kon);letter-spacing:.12em;margin:4px 0}
+.card p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.card .go{font-size:13.5px;color:var(--kin-d);letter-spacing:.08em}
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.bar input,.bar select{padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:inherit;background:#fff;min-height:44px}
+.bar input{flex:1;min-width:200px}
+.count{color:var(--sub);font-size:14px;margin-left:auto}
+.count b{font-family:var(--serif);font-size:20px;color:var(--kon);font-weight:500}
+/* timeline */
+.tl{position:relative;margin-left:10px;padding-left:34px;border-left:1px solid var(--kin)}
+.ev{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:20px}
+.ev:before{content:"";position:absolute;left:-41px;top:26px;width:12px;height:12px;transform:rotate(45deg);background:var(--kin);border:3px solid var(--washi)}
+.ev .when{font-family:var(--serif);color:var(--kin-d);font-size:16px;letter-spacing:.1em}
+.ev h4{margin:2px 0 6px;font-size:18px;font-family:var(--serif);font-weight:500;letter-spacing:.06em}
+.ev p{margin:0;color:#4a443a;font-size:15px}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs img{width:140px;height:92px;object-fit:cover;border:1px solid var(--line);cursor:pointer;transition:.15s}
+.thumbs img:hover{outline:2px solid var(--kin)}
+/* tags */
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border:1px solid var(--kin-l);background:#fbf7ec;color:var(--kin-d);margin-right:4px;vertical-align:middle;letter-spacing:.04em}
+.tag.b{background:#eef1f6;border-color:#d8dfea;color:var(--kon2)}
+.tag.r{background:#f8e9e5;border-color:#ecd0c8;color:var(--shu)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.item:hover{box-shadow:0 8px 22px rgba(22,35,59,.08)}
+.item img{width:100%;height:155px;object-fit:cover;cursor:pointer;display:block}
+.item .body{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:4px}
+.item .t{font-weight:600;font-size:15px;line-height:1.55}
+.item .m{font-size:13px;color:var(--sub)}
+.item .acts{margin-top:auto;padding-top:8px;display:flex;gap:8px}
+.item .acts .btn{flex:1;white-space:nowrap;letter-spacing:.02em;padding:6px 8px}
+/* table */
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+td.wrap{white-space:normal;min-width:230px}
+th{background:var(--kon);color:#fff;font-weight:500;font-family:var(--serif);letter-spacing:.08em;position:sticky;top:0}
+tr:nth-child(even) td{background:#fcfaf5}
+tr:hover td{background:#f8f2e2}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(16,20,30,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal.on{display:flex}
+.mbox{background:#fff;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.3fr 1fr;border-top:3px solid var(--kin)}
+.mbox img{width:100%;height:100%;object-fit:cover;min-height:300px;display:block}
+.mbox .info{padding:24px}
+.mbox h3{margin:10px 0 0}
+.mbox dl{display:grid;grid-template-columns:7.5em 1fr;gap:5px 12px;font-size:14px;margin:14px 0 18px}
+.mbox dt{color:var(--sub)}.mbox dd{margin:0}
+.x{float:right;background:none;border:1px solid var(--line);width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--sub)}
+.x:hover{border-color:var(--kin)}
+@media(max-width:720px){.mbox{grid-template-columns:1fr}.hero{padding:34px 24px}.hero h2{font-size:24px}.brand .sub{display:none}.search{flex-direction:column}}
+/* rules */
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;border-left:3px solid var(--kin);padding:20px 26px;margin-bottom:18px}
+.box h3{margin-top:0}
+.box ol,.box ul{margin:6px 0;padding-left:1.4em}
+.sample{font-size:13px;color:var(--shu);margin-top:10px}
+.totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:1px solid var(--kin);background:#fff;color:var(--kin-d);cursor:pointer;font-size:18px;display:none}
+.totop.on{display:block}
+footer{text-align:center;color:#c8cdd6;font-size:12.5px;padding:30px;background:var(--kon);letter-spacing:.1em}
+/* 言葉の切り替え・文字の大きさ */
+.tools{display:flex;gap:14px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--kin);}
+.seg button{background:transparent;color:#d6dbe4;border:0;padding:7px 13px;font-size:13.5px;cursor:pointer;font-family:inherit;min-height:38px;letter-spacing:.04em}
+.seg button+button{border-left:1px solid rgba(169,138,79,.5)}
+.seg button.on{background:var(--kin);color:#fff}
+.seg .lbl{font-size:11px;color:var(--kin);padding:0 8px;align-self:center;letter-spacing:.1em}
+nav a small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--kin);letter-spacing:.12em;line-height:1.2;margin-top:2px}
+body.en nav a small{display:none}
+ruby rt{font-size:.5em;color:inherit;opacity:.75;letter-spacing:0;font-family:var(--sans)}
+body.ruby{line-height:2.15}
+body.big{font-size:18px}
+body.big .item .t{font-size:16.5px}
+body.big table{font-size:16px}
+body.en .brand h1,body.en h2,body.en h3,body.en nav a,body.en .card .k{letter-spacing:.04em}
+.item{position:relative}
+.pick{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);width:34px;height:34px;display:grid;place-items:center;cursor:pointer;z-index:1}
+.pick input{width:18px;height:18px;accent-color:var(--kin);cursor:pointer;margin:0}
+.item.sel{outline:2px solid var(--kin)}
+td.ck{width:44px}td.ck input{width:18px;height:18px;accent-color:var(--kin)}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:26px 0 6px;font-family:var(--serif)}
+.pager span{min-width:90px;text-align:center;color:var(--sub)}
+.btn:disabled{opacity:.4;cursor:default}
+.selbar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:18px;background:var(--kon);color:#fff;border:1px solid var(--kin);padding:10px 14px 10px 20px;display:none;gap:12px;align-items:center;z-index:9;box-shadow:0 8px 26px rgba(0,0,0,.25);max-width:94vw;flex-wrap:wrap}
+.selbar.on{display:flex}
+tr.sel td{background:#f8f2e2}
+.selbar b{font-family:var(--serif);font-size:20px;color:var(--kin-l);font-weight:500}
+.selbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.importbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.importbox input[type=file]{font-size:14px}
+.mbox video{width:100%;display:block;background:#000}
+input,select,table,.item .m,.count,.notice,.tag,.mbox dl{font-family:var(--sans)}
+.btn{font-family:var(--serif)}
+.selbar{border-radius:12px}
+/* 建物ごとの色：本館＝紺、アネックス六区＝墨とシャンパンゴールド */
+.tag.annex{background:var(--sumi);border-color:var(--sumi);color:var(--champ)}
+.tag.honkan{background:var(--kon);border-color:var(--kon);color:#fff}
+.ev.annex{border-left:3px solid var(--champ)} .ev.annex:before{background:var(--champ)}
+.item.annex .body{border-top:3px solid var(--champ)} .item.honkan .body{border-top:3px solid var(--kon)}
+.wordmark{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--kin-l);border:1px solid rgba(233,228,210,.5);border-radius:6px;padding:6px 10px;line-height:1.3;text-align:center}
+.hero .en{font-style:italic;letter-spacing:.2em;color:var(--kin-l)}
+/* スマホ：画面の下に大きな入口（公式サイトと同じ使い方） */
+.mnav{display:none}
+@media(max-width:720px){
+  .mnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:fixed;left:0;right:0;bottom:0;padding:8px;background:rgba(15,37,64,.96);z-index:8}
+  .mnav a{color:#fff;text-decoration:none;text-align:center;font-size:12.5px;padding:8px 2px;border-radius:6px;background:rgba(255,255,255,.08)}
+  .mnav a.on{background:var(--kin)}
+  .mnav a b{display:block;font-size:18px;font-weight:400;line-height:1.2}
+  body{padding-bottom:72px} .selbar{bottom:80px} .totop{bottom:86px}
+  #nav{display:none}
+  .mnav{grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 6px}
+  .mnav a{font-size:11px}
+  .wordmark,.seg .lbl,.brand .en{display:none}
+  .hwrap{padding:12px 16px 12px}
+  .brand{gap:10px}.brand h1{font-size:19px;letter-spacing:.06em}
+  .tools{margin-left:0;gap:8px}
+  .seg button{white-space:nowrap;padding:6px 10px;font-size:13px;min-height:36px}
+  .notice{font-size:11px}
+  main{padding:24px 16px 60px}
+}
+
+/* ===== 浅草とともに（ホテルと浅草の年表を左右に並べる） ===== */
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px;font-size:14px;font-family:var(--sans)}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .lh:before{background:var(--kon)} .legend .la:before{background:var(--champ)} .legend .lt:before{background:var(--shu)}
+.dual{position:relative;display:grid;grid-template-columns:1fr 120px 1fr;gap:0 0;margin-top:8px}
+.dual:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--kin)}
+.dual .colh{font-family:var(--serif);text-align:center;letter-spacing:.14em;color:var(--kin-d);padding:0 0 14px;font-size:15px}
+.dual .colh b{display:block;font-weight:500;font-size:19px;color:var(--kon)}
+.dual .yr{position:relative;z-index:1;align-self:start;margin:10px auto 0;background:var(--washi);border:1px solid var(--kin);border-radius:999px;text-align:center;padding:4px 10px;font-family:var(--serif);color:var(--kon);line-height:1.3;min-width:96px}
+.dual .yr small{display:block;font-size:11px;color:var(--kin-d);font-family:var(--sans)}
+.dual .cell{padding:0 0 18px;min-width:0}.dual .cell.l{grid-column:1}.dual .yr{grid-column:2}.dual .cell.r{grid-column:3}
+.tv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:15px}
+.tv h4{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.04em}
+.tv p{margin:0;color:#4a443a;font-size:14px;line-height:1.8}
+.tv .src{display:block;margin-top:6px;font-size:12px;font-family:var(--sans);color:var(--sub)}
+.tv.hotel{border-left:4px solid var(--kon)} .tv.annex{border-left:4px solid var(--champ)} .tv.town{border-right:4px solid var(--shu)}
+.tv.pre{opacity:.92;background:#faf8f1}
+.tv .chk{display:inline-block;font-size:11px;font-family:var(--sans);background:#fff4e0;border:1px solid #e9cf9c;color:#7a5a1c;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-bottom:26px}
+.intro .box{margin:0}
+.intro .big{font-family:var(--serif);font-size:44px;color:var(--kon);line-height:1.1;letter-spacing:.04em}
+.intro .big small{font-size:16px;color:var(--kin-d);margin-left:6px}
+@media(max-width:720px){
+  .dual{grid-template-columns:1fr}.dual:before,.dual .colh{display:none}
+  .dual>*{grid-column:1!important;grid-row:auto!important}
+  .dual .yr{margin:14px 0 6px;justify-self:start}
+  .dual .cell:empty{display:none}
+  .tv.town{border-right:1px solid var(--line);border-left:4px solid var(--shu)}
+  .intro{grid-template-columns:1fr}
+}
+/* ===== 浅草案内（略図・見どころ・スタッフのおすすめ） ===== */
+.guidewrap{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:12px}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox .cap{font-size:12px;color:var(--sub);font-family:var(--sans);margin:6px 4px 0}
+.pin{cursor:pointer}.pin circle{transition:.15s}.pin:hover circle,.pin.on circle{r:13;fill:var(--shu)}
+.spots{display:grid;gap:10px}
+.spot{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;cursor:pointer}
+.spot.on{border-color:var(--shu);box-shadow:0 0 0 2px rgba(155,59,42,.15)}
+.spot .no{grid-row:span 3;width:30px;height:30px;border-radius:50%;background:var(--kon);color:#fff;display:grid;place-items:center;font-family:var(--sans);font-size:14px}
+.spot h4{margin:0;font-family:var(--serif);font-weight:500;font-size:17px}
+.spot h4 small{font-family:var(--sans);font-size:12px;color:var(--kin-d);margin-left:8px;font-weight:400}
+.spot p{margin:0;font-size:14px;color:#4a443a;line-height:1.75}
+.spot .links{font-size:13px;font-family:var(--sans)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tip{background:#fff;border:1px solid var(--line);border-top:3px solid var(--kin);border-radius:10px;padding:14px 18px;font-size:15px}
+.tip .who{font-size:12.5px;color:var(--sub);font-family:var(--sans);margin-top:8px}
+.tipform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tipform textarea{grid-column:1/-1;min-height:80px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:var(--sans)}
+.tipform input,.tipform select{padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px;min-height:44px;background:#fff}
+.tipform .btn{justify-self:start}
+@media(max-width:860px){.guidewrap{grid-template-columns:1fr}.mapbox{position:static}.tipform{grid-template-columns:1fr}}
+/* お客様用に印刷するとき：案内の部分だけを出す */
+@media print{
+  .notice,header,.mnav,footer,.selbar,.totop,.noprint{display:none!important}
+  body{background:#fff;padding:0} main{padding:0;max-width:none}
+  .page{display:none!important} #p-guide.on{display:block!important}
+  .guidewrap{grid-template-columns:1fr 1fr}.mapbox{position:static}
+  .spot{break-inside:avoid;padding:6px 10px}.spot p{font-size:12px}
+}
+.try{margin-top:30px;border-left-color:var(--shu)}.try h3{margin:0 0 6px}
+.trylist{margin:0;padding-left:1.5em;line-height:2.1}.trylist a{color:var(--kon2)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="notice" data-t="notice"></div>
+<header><div class="hwrap">
+  <div class="brand"><div class="wordmark" title="正式なロゴは、ホテルから頂いて差し替えます">VIEW<br>ARCHIVES</div><div><div class="en">ASAKUSA VIEW HOTEL ARCHIVES</div><h1 data-t="site"></h1></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language"><span class="lbl">文字 / Language</span>
+        <button data-mode="ja">日本語</button><button data-mode="ruby">ふりがな</button><button data-mode="en">English</button></div>
+      <div class="seg" role="group" aria-label="Text size"><button data-size="n" data-t="sizeN"></button><button data-size="big" data-t="sizeB"></button></div>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#home"><span data-t="nHome"></span><small>HOME</small></a>
+    <a href="#history"><span data-t="nHist"></span><small>HISTORY</small></a>
+    <a href="#gallery"><span data-t="nGal"></span><small>PHOTOS &amp; VIDEOS</small></a>
+    <a href="#docs"><span data-t="nDocs"></span><small>DOCUMENTS</small></a>
+    <a href="#staff"><span data-t="nStaff"></span><small>STAFF</small></a>
+    <a href="#asakusa"><span data-t="nTown"></span><small>WITH ASAKUSA</small></a>
+    <a href="#guide"><span data-t="nGuide"></span><small>ASAKUSA GUIDE</small></a>
+    <a href="#rules"><span data-t="nRules"></span><small>HOW TO USE</small></a>
+  </nav>
+</div></header>
+
+<main>
+<section class="page" id="p-home">
+  <div class="hero">
+    <div class="en">DIGITAL ARCHIVES</div><h2 data-t="heroH"></h2>
+    <p data-t="heroP"></p>
+    <form class="search" onsubmit="goSearch(event)"><input id="q-home" data-ph="phHome"><button class="btn" data-t="find"></button></form>
+  </div>
+  <div class="cards">
+    <div class="card" onclick="go('history')"><div class="num">壱</div><div class="k" data-t="nHist"></div><p data-t="cHist"></p><div class="go" data-t="gHist"></div></div>
+    <div class="card" onclick="go('gallery')"><div class="num">弐</div><div class="k" data-t="nGal"></div><p data-t="cGal"></p><div class="go" data-t="gGal"></div></div>
+    <div class="card" onclick="go('docs')"><div class="num">参</div><div class="k" data-t="nDocs"></div><p data-t="cDocs"></p><div class="go" data-t="gDocs"></div></div>
+    <div class="card" onclick="go('staff')"><div class="num">肆</div><div class="k" data-t="nStaff"></div><p data-t="cStaff"></p><div class="go" data-t="gStaff"></div></div>
+    <div class="card" onclick="go('asakusa')"><div class="num">伍</div><div class="k" data-t="nTown"></div><p data-t="cTown"></p><div class="go" data-t="gTown"></div></div>
+    <div class="card" onclick="go('guide')"><div class="num">陸</div><div class="k" data-t="nGuide"></div><p data-t="cGuide"></p><div class="go" data-t="gGuide"></div></div>
+  </div>
+  <div class="box try"><h3 data-t="tryH"></h3>
+    <ol class="trylist">
+      <li><a href="#gallery" data-t="try1"></a></li>
+      <li><a href="#gallery" data-t="try2"></a></li>
+      <li><a href="#asakusa" data-t="try3"></a></li>
+      <li><a href="#guide" data-t="try4"></a></li>
+      <li data-t="try5"></li>
+    </ol></div>
+  <h3 data-t="recent"></h3>
+  <div class="grid" id="recent"></div>
+</section>
+
+<section class="page" id="p-history">
+  <h2 data-t="nHist"></h2><p class="lead" data-t="lHist"></p>
+  <div class="bar">
+    <select id="h-bld" onchange="draw()"><option value="" data-t="bothBld"></option><option value="本館"></option><option value="アネックス六区"></option></select>
+    <select id="h-era" onchange="draw()"><option value="" data-t="allEra"></option></select>
+  </div>
+  <div class="tl" id="timeline"></div>
+</section>
+
+<section class="page" id="p-gallery">
+  <h2 data-t="nGal"></h2><p class="lead" data-t="lGal"></p>
+  <div class="bar">
+    <input id="g-q" data-ph="phWord" oninput="draw()">
+    <select id="g-type" onchange="draw()"><option value="" data-t="allType"></option><option value="写真"></option><option value="動画"></option><option value="文章"></option></select>
+    <select id="g-bld" onchange="draw()"><option value="" data-t="allBld"></option><option value="本館"></option><option value="アネックス六区"></option></select>
+    <select id="g-sub" onchange="draw()"><option value="" data-t="allTheme"></option></select>
+    <select id="g-dec" onchange="draw()"><option value="" data-t="allEra"></option></select>
+    <button class="btn sm ghost" onclick="pickPage('g')" data-t="selPage"></button>
+    <span class="count" id="g-count"></span>
+  </div>
+  <div class="grid" id="g-grid"></div>
+  <div class="pager" id="g-pager"></div>
+</section>
+
+<section class="page" id="p-docs">
+  <h2 data-t="nDocs"></h2><p class="lead" data-t="lDocs"></p>
+  <div class="bar">
+    <input id="d-q" data-ph="phWord" oninput="draw()">
+    <select id="d-cat" onchange="draw()"><option value="" data-t="allCat"></option></select>
+    <select id="d-bld" onchange="draw()"><option value="" data-t="allBld"></option><option value="本館"></option><option value="アネックス六区"></option><option value="両方"></option></select>
+    <button class="btn sm ghost" onclick="pickPage('d')" data-t="selPage"></button>
+    <span class="count" id="d-count"></span>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th></th><th data-t="thNo"></th><th data-t="thTitle"></th><th data-t="thCat"></th><th data-t="thBld"></th><th data-t="thDate"></th><th data-t="thDept"></th><th data-t="thLevel"></th><th data-t="thOrig"></th><th></th></tr></thead><tbody id="d-body"></tbody></table></div>
+  <div class="pager" id="d-pager"></div>
+</section>
+
+<section class="page" id="p-staff">
+  <h2 data-t="nStaff"></h2><p class="lead" data-t="lStaff"></p>
+  <div class="bar">
+    <input id="s-q" data-ph="phStaff" oninput="draw()">
+    <select id="s-st" onchange="draw()"><option value="" data-t="allSt"></option><option value="在籍"></option><option value="退職"></option></select>
+    <select id="s-dec" onchange="draw()"><option value="" data-t="allDec"></option></select>
+    <select id="s-bld" onchange="draw()"><option value="" data-t="allBld"></option><option value="本館"></option><option value="アネックス六区"></option></select>
+    <span class="count" id="s-count"></span>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th data-t="thStNo"></th><th data-t="thName"></th><th data-t="thKana"></th><th data-t="thIn"></th><th data-t="thOut"></th><th data-t="thSt"></th><th data-t="thCareer"></th><th data-t="thBld2"></th><th data-t="thMemo"></th></tr></thead><tbody id="s-body"></tbody></table></div>
+  <div class="pager" id="s-pager"></div>
+  <p class="sample" data-t="sStaff"></p>
+</section>
+
+
+<section class="page" id="p-asakusa">
+  <h2 data-t="nTown"></h2><p class="lead" data-t="lTown"></p>
+  <div class="intro">
+    <div class="box"><h3 data-t="tIntroH"></h3><div data-t="tIntro"></div></div>
+    <div class="box"><div class="big" id="age"></div><div data-t="tAge"></div></div>
+  </div>
+  <div class="legend"><span class="lh" data-t="lgH"></span><span class="la" data-t="lgA"></span><span class="lt" data-t="lgT"></span></div>
+  <div class="dual" id="dual"></div>
+  <p class="sample" data-t="sTown"></p>
+</section>
+
+<section class="page" id="p-guide">
+  <h2 data-t="nGuide"></h2><p class="lead" data-t="lGuide"></p>
+  <div class="bar noprint">
+    <select id="gd-cat" onchange="draw()"><option value="" data-t="allSpot"></option></select>
+    <button class="btn" onclick="window.print()" data-t="printG"></button>
+    <span class="count" data-t="printHint"></span>
+  </div>
+  <div class="guidewrap">
+    <div class="mapbox"><div id="map"></div><p class="cap" data-t="mapCap"></p></div>
+    <div class="spots" id="spots"></div>
+  </div>
+  <div class="noprint">
+    <h3 data-t="tipsH"></h3>
+    <div class="tips" id="tips"></div>
+    <div class="box" style="margin-top:18px"><h3 data-t="tipAddH"></h3>
+      <div class="tipform">
+        <input id="tp-who" data-ph="phWho"><select id="tp-spot"></select>
+        <textarea id="tp-text" data-ph="phTip"></textarea>
+        <button class="btn" onclick="addTip()" data-t="tipAdd"></button>
+      </div>
+      <p class="sample" data-t="sTip"></p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-rules">
+  <h2 data-t="nRules"></h2><p class="lead" data-t="lRules"></p>
+  <div class="box"><h3 data-t="r1h"></h3><div data-t="r1"></div></div>
+  <div class="box"><h3 data-t="r2h"></h3><div data-t="r2"></div></div>
+  <div class="box"><h3 data-t="r3h"></h3><div data-t="r3"></div></div>
+  <div class="box"><h3 data-t="r4h"></h3><div data-t="r4"></div></div>
+  <div class="box"><h3 data-t="r5h"></h3><div data-t="r5"></div></div>
+  <div class="box"><h3 data-t="impH"></h3><p data-t="impP" style="margin-top:0"></p>
+    <div class="importbox"><input type="file" id="csvfile" accept=".csv,text/csv" onchange="if(this.files[0])importCSV(this.files[0])"></div></div>
+</section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="mbox"><div id="m-media"></div><div class="info" id="m-info"></div></div></div>
+<nav class="mnav" id="mnav"><a href="#home"><b>⌂</b><span data-t="mHome"></span></a><a href="#history"><b>◇</b><span data-t="mHist"></span></a><a href="#gallery"><b>◫</b><span data-t="mGal"></span></a><a href="#docs"><b>▤</b><span data-t="mDocs"></span></a><a href="#staff"><b>☰</b><span data-t="mStaff"></span></a><a href="#guide"><b>⛩</b><span data-t="mGuide"></span></a></nav>
+<div class="selbar" id="selbar"><span><b id="sel-n">0</b> <span data-t="selN"></span></span><button class="btn sm" onclick="dlSel()" data-t="dlSel"></button><button class="btn sm ghost" onclick="clearSel()" data-t="clearSel"></button></div>
+<button class="totop" id="totop" onclick="scrollTo(0,0)" title="Top">↑</button>
+<footer data-t="footer"></footer>
+
+<script>
+/* =====================================================================
+   データ（ここを書き換えれば、ページの中身が変わります）
+   いまはすべて「見本」です。実際の年・名前・写真はまだ入っていません。
+   英語の欄（_en）は、あれば英語表示のときに使われます。なければ日本語のまま出ます。
+   ===================================================================== */
+const ARCHIVE = [
+  {id:"H-0001",type:"写真",title:"【見本】開業当時の外観",title_en:"[Sample] The hotel exterior at opening",bld:"本館",sub:"建物",date:"開業年（記入）",era:1985,desc:"開業のころの本館の外観。（説明は見本です）",desc_en:"The main building around the time of opening. (sample text)",by:"撮影者（記入）",from:"広報課（記入）",orig:"本館 資料室 箱A-1（記入）",rights:"ホテル所有",level:"全社員",added:"2026-12-06",color:"#3f5878"},
+  {id:"H-0002",type:"写真",title:"【見本】宴会場での披露宴",title_en:"[Sample] A wedding reception in the banquet hall",bld:"本館",sub:"宴会・婚礼",date:"年月（記入）",era:1990,desc:"宴会場での婚礼の様子。人物が写っているため、社外利用は要確認。",desc_en:"A wedding in the banquet hall. People appear in this photo: please check before using it outside the hotel.",by:"不明",from:"婚礼課（記入）",orig:"アルバム No.3（記入）",rights:"ホテル所有／人物写真",level:"全社員",added:"2026-12-06",color:"#8b6a3d"},
+  {id:"H-0003",type:"文章",title:"【見本】開業にあたってのごあいさつ文",title_en:"[Sample] Opening greeting message",bld:"本館",sub:"記念・式典",date:"開業年（記入）",era:1985,desc:"開業時の案内状に載ったあいさつ文を文字起こししたもの。",desc_en:"A typed copy of the greeting printed in the opening invitation.",by:"（記入）",from:"総務部（記入）",orig:"総務部 書庫（記入）",rights:"ホテル所有",level:"全社員",added:"2026-12-06",color:"#6b6155",text:"（ここに文字起こしした本文が入ります）"},
+  {id:"H-0004",type:"写真",title:"【見本】客室の改装前と改装後",title_en:"[Sample] Guest rooms before and after renovation",bld:"本館",sub:"改装・修繕",date:"年月（記入）",era:2005,desc:"客室フロアの改装の記録。",desc_en:"Record of a guest-room floor renovation.",by:"施設課（記入）",from:"施設課（記入）",orig:"データのみ",rights:"ホテル所有",level:"全社員",added:"2026-12-06",color:"#5d7a6b"},
+  {id:"H-0005",type:"動画",title:"【見本】記念行事の記録映像",title_en:"[Sample] Video of an anniversary ceremony",bld:"本館",sub:"記念・式典",date:"年月（記入）",era:2010,desc:"周年記念の式典を収めた映像（ビデオテープからデジタル化予定）。",desc_en:"Video of an anniversary ceremony (to be digitized from videotape).",by:"（記入）",from:"広報課（記入）",orig:"VHS 1本（記入）",rights:"ホテル所有／人物映像",level:"全社員",added:"2026-12-06",color:"#2c3d5e"},
+  {id:"H-0006",type:"写真",title:"【見本】アネックス六区 建設中の現場",title_en:"[Sample] Annex Rokku under construction",bld:"アネックス六区",sub:"建築",date:"年月（記入）",era:2020,desc:"別館アネックス六区の建設工事の記録写真。",desc_en:"Construction photos of the Annex Rokku building.",by:"施工会社（記入）",from:"施設課（記入）",orig:"データのみ",rights:"撮影者に確認中",level:"全社員",added:"2026-12-06",color:"#7a6a58"},
+  {id:"H-0007",type:"写真",title:"【見本】アネックス六区 開業の日",title_en:"[Sample] Opening day of Annex Rokku",bld:"アネックス六区",sub:"記念・式典",date:"開業年月（記入）",era:2023,desc:"アネックス六区の開業当日の様子。",desc_en:"Opening day at Annex Rokku.",by:"（記入）",from:"広報課（記入）",orig:"データのみ",rights:"ホテル所有",level:"全社員",added:"2026-12-06",color:"#a0784a"},
+  {id:"H-0008",type:"写真",title:"【見本】スタッフの集合写真",title_en:"[Sample] Group photo of the staff",bld:"本館",sub:"人・スタッフ",date:"年（記入）",era:1995,desc:"全館スタッフでの集合写真。お名前がわかる方は「社員名簿」と結びつけます。",desc_en:"Group photo of all staff. Names will be linked to the Staff list when known.",by:"不明",from:"人事部（記入）",orig:"額装 1点（記入）",rights:"ホテル所有／人物写真",level:"全社員",added:"2026-12-06",color:"#4b5a6e"},
+  {id:"H-0009",type:"写真",title:"【見本】地域の祭りとホテル",title_en:"[Sample] The hotel and local festivals",bld:"本館",sub:"浅草と地域",date:"年（記入）",era:2000,desc:"浅草の祭りや地域行事に、ホテルが関わってきた記録。",desc_en:"Records of the hotel taking part in Asakusa festivals and community events.",by:"（記入）",from:"広報課（記入）",orig:"データのみ",rights:"ホテル所有／人物写真",level:"全社員",added:"2026-12-06",color:"#8a3b2a"}
+];
+const EVENTS = [
+  {era:1985,when:"1985年9月",bld:"本館",title:"【見本】浅草ビューホテル 開業",title_en:"[Sample] Asakusa View Hotel opens",text:"開業の経緯や当時の浅草の様子を、短い文章で書きます。",text_en:"A short text about the opening and Asakusa at that time.",ids:["H-0001","H-0003"]},
+  {era:1990,when:"年（記入）",bld:"本館",title:"【見本】宴会・婚礼のにぎわい",title_en:"[Sample] Banquets and weddings",text:"宴会場や婚礼の歩み。",text_en:"The story of our banquets and weddings.",ids:["H-0002"]},
+  {era:1995,when:"年（記入）",bld:"本館",title:"【見本】スタッフの記録",title_en:"[Sample] Our staff",text:"この時期を支えた人たち。",text_en:"The people who supported the hotel in this period.",ids:["H-0008"]},
+  {era:2000,when:"年（記入）",bld:"本館",title:"【見本】浅草の祭りとともに",title_en:"[Sample] Together with Asakusa festivals",text:"地域の伝統行事を支え、ともに守ってきた歩み。",text_en:"How the hotel has supported and helped preserve local traditions.",ids:["H-0009"]},
+  {era:2005,when:"年（記入）",bld:"本館",title:"【見本】客室の改装",title_en:"[Sample] Guest room renovation",text:"改装の範囲や目的。くわしい図面・費用は「社内資料」へ。",text_en:"What was renovated and why. Drawings and costs are in Documents.",ids:["H-0004"]},
+  {era:2010,when:"年（記入）",bld:"本館",title:"【見本】周年記念行事",title_en:"[Sample] Anniversary ceremony",text:"",ids:["H-0005"]},
+  {era:2020,when:"2020年4月 竣工",bld:"アネックス六区",title:"【見本】アネックス六区の建設",title_en:"[Sample] Building Annex Rokku",text:"計画から着工・竣工まで。設計・施工の資料は「社内資料」の建築に。",text_en:"From planning to completion. Design documents are in Documents.",ids:["H-0006"]},
+  {era:2023,when:"2023年3月18日",bld:"アネックス六区",title:"【見本】アネックス六区 開業",title_en:"[Sample] Annex Rokku opens",text:"",ids:["H-0007"]}
+];
+const DOCS = [
+  {id:"D-0001",title:"【見本】年度決算書類一式",title_en:"[Sample] Annual financial statements",cat:"経理",bld:"両方",date:"年度（記入）",dept:"経理部",level:"部署限り",orig:"経理部 書庫（記入）",fmt:"PDF"},
+  {id:"D-0002",title:"【見本】客室改装工事 見積書・契約書",title_en:"[Sample] Room renovation: estimate and contract",cat:"改装・修繕",bld:"本館",date:"年月（記入）",dept:"施設課",level:"管理者のみ",orig:"施設課（記入）",fmt:"PDF"},
+  {id:"D-0003",title:"【見本】客室改装工事 完了報告と写真",title_en:"[Sample] Room renovation: final report and photos",cat:"改装・修繕",bld:"本館",date:"年月（記入）",dept:"施設課",level:"全社員",orig:"施設課（記入）",fmt:"PDF"},
+  {id:"D-0004",title:"【見本】アネックス六区 設計図面",title_en:"[Sample] Annex Rokku: design drawings",cat:"建築（アネックス六区）",bld:"アネックス六区",date:"年月（記入）",dept:"施設課",level:"部署限り",orig:"施設課 図面庫（記入）",fmt:"PDF"},
+  {id:"D-0005",title:"【見本】アネックス六区 建設の経緯（議事録）",title_en:"[Sample] Annex Rokku: meeting minutes",cat:"建築（アネックス六区）",bld:"アネックス六区",date:"年月（記入）",dept:"総務部",level:"管理者のみ",orig:"総務部（記入）",fmt:"PDF"},
+  {id:"D-0006",title:"【見本】開業時のパンフレット",title_en:"[Sample] Opening brochure",cat:"広報・印刷物",bld:"本館",date:"開業年（記入）",dept:"広報課",level:"全社員",orig:"広報課（記入）",fmt:"PDF"},
+  {id:"D-0007",title:"【見本】宴会メニュー表の移り変わり",title_en:"[Sample] Banquet menus through the years",cat:"営業・宴会",bld:"本館",date:"年代（記入）",dept:"宴会課",level:"全社員",orig:"宴会課（記入）",fmt:"PDF"},
+  {id:"D-0008",title:"【見本】社内報 バックナンバー",title_en:"[Sample] Staff newsletter back issues",cat:"社内報・人事",bld:"両方",date:"年（記入）",dept:"人事部",level:"全社員",orig:"人事部（記入）",fmt:"PDF"}
+];
+const STAFF = [
+  {no:"0001",name:"浅草 太郎（見本）",kana:"あさくさ たろう",roma:"Taro Asakusa (sample)",in:"開業年（記入）",inY:1985,out:"",st:"在籍",career:"フロント課 → 宿泊部 課長 → 総支配人（見本）",career_en:"Front desk → Rooms Division Manager → General Manager (sample)",bld:"本館",memo:"開業準備から携わる（見本）",memo_en:"Worked here since before the opening (sample)"},
+  {no:"0002",name:"雷門 花子（見本）",kana:"かみなりもん はなこ",roma:"Hanako Kaminarimon (sample)",in:"年（記入）",inY:1987,out:"年（記入）",st:"退職",career:"婚礼課 → 宴会課 主任（見本）",career_en:"Weddings → Banquets, Chief (sample)",bld:"本館",memo:"多くの披露宴を担当（見本）",memo_en:"Took care of many wedding receptions (sample)"},
+  {no:"0003",name:"六区 一郎（見本）",kana:"ろっく いちろう",roma:"Ichiro Rokku (sample)",in:"年（記入）",inY:2018,out:"",st:"在籍",career:"アネックス六区 開業スタッフ（見本）",career_en:"Opening staff of Annex Rokku (sample)",bld:"アネックス六区",memo:""}
+];
+
+/* ---- 大量に入れたときの動きを見るための見本（本番では消します） ---- */
+(function(){
+  const subs=["建物","宴会・婚礼","記念・式典","改装・修繕","人・スタッフ","浅草と地域"],cols=["#3f5878","#8b6a3d","#5d7a6b","#2c3d5e","#7a6a58","#8a3b2a","#4b5a6e"];
+  const sEn={"建物":"Buildings","宴会・婚礼":"Banquets","記念・式典":"Ceremonies","改装・修繕":"Renovation","人・スタッフ":"Staff","浅草と地域":"Asakusa & Community"};
+  for(let i=1;i<=1200;i++){const sub=subs[i%6],b=i%5===0?"アネックス六区":"本館",y=b==="本館"?1985+(i*7)%42:2020+i%7,ty=i%15===0?"動画":i%9===0?"文章":"写真";
+    ARCHIVE.push({demo:1,id:"H-"+String(1000+i),type:ty,title:`【見本】${sub}の記録 No.${i}`,title_en:`[Sample] ${sEn[sub]} No.${i}`,bld:b,sub,date:String(y),era:y,desc:"たくさん入れたときの動きを見るための見本です。",desc_en:"A sample to show how the site works with many items.",by:"不明",from:"（記入）",orig:"（記入）",rights:"ホテル所有",level:"全社員",added:"2026-12-06",color:cols[i%7]})}
+  const cats=["経理","改装・修繕","建築（アネックス六区）","広報・印刷物","営業・宴会","社内報・人事"],depts=["経理部","施設課","施設課","広報課","宴会課","人事部"],lv=["部署限り","全社員","部署限り","全社員","全社員","全社員"];
+  for(let i=1;i<=300;i++){const k=i%6,y=1985+(i*3)%41;DOCS.push({demo:1,id:"D-"+String(1000+i),title:`【見本】${cats[k]}の書類 No.${i}`,title_en:`[Sample] Document No.${i}`,cat:cats[k],bld:k===2?"アネックス六区":"本館",date:String(y),dept:depts[k],level:lv[k],orig:"（記入）",fmt:"PDF"})}
+  const sn=[["浅草","あさくさ","Asakusa"],["上野","うえの","Ueno"],["隅田","すみだ","Sumida"],["駒形","こまがた","Komagata"],["花川","はなかわ","Hanakawa"],["今戸","いまど","Imado"],["蔵前","くらまえ","Kuramae"],["鳥越","とりごえ","Torigoe"]],
+        gn=[["一郎","いちろう","Ichiro"],["花子","はなこ","Hanako"],["健","けん","Ken"],["美咲","みさき","Misaki"],["誠","まこと","Makoto"],["由美","ゆみ","Yumi"],["翔","しょう","Sho"],["恵","めぐみ","Megumi"],["Anna","アンナ","Anna"],["Minh","ミン","Minh"]],
+        car=["フロント課","宿泊部","宴会課","婚礼課","調理部","施設課","経理部","営業部"];
+  for(let i=1;i<=400;i++){const a=sn[i%8],g=gn[(i*3)%10],y=1985+(i*5)%41,out=i%3===0&&y<2015;
+    STAFF.push({demo:1,no:String(1000+i),name:`${a[0]} ${g[0]}（見本）`,kana:`${a[1]} ${g[1]}`,roma:`${g[2]} ${a[2]} (sample)`,in:String(y),inY:y,out:out?String(y+10+i%15):"",st:out?"退職":"在籍",career:car[i%8]+" → "+car[(i+3)%8],bld:y>=2018&&i%2?"アネックス六区":"本館",memo:""})}
+})();
+
+
+/* ===== 浅草とともに：ホテルと浅草・台東区の出来事 =====
+   side: hotel（本館）/ annex（アネックス六区）/ town（浅草・台東区）
+   chk:1 は「ホテルの社内記録で確かめたい」もの。src は公開資料の出どころ。 */
+const TOWN = [
+ {y:1937,side:"town",pre:1,ja:"国際劇場《こくさいげきじょう》が開場《かいじょう》",en:"The Kokusai Theater opens",
+  d:"松竹《しょうちく》の大劇場《だいげきじょう》。松竹歌劇団《しょうちくかげきだん》（SKD）の本拠地《ほんきょち》として、「東洋一《とうよういち》」とうたわれました。いまのホテルが建《た》つ場所《ばしょ》です。",
+  d_en:"A grand Shochiku theater, home of the SKD revue, once called the finest in the East. It stood where the hotel stands today.",src:"ジャパンサーチ（ADEAC）ほか",url:"https://jpsearch.go.jp/en/item/adeac-R100000094_I000120349_00"},
+ {y:1981,side:"town",ja:"第《だい》1回《かい》 浅草《あさくさ》サンバカーニバル",en:"First Asakusa Samba Carnival",
+  d:"にぎわいを取《と》り戻《もど》そうと始《はじ》まった、夏《なつ》の大《おお》きな祭《まつ》り。いまも続《つづ》いています。",d_en:"A summer festival started to bring crowds back to Asakusa. It continues today.",src:"GO TOKYO（東京都公式）",url:"https://www.gotokyo.org/jp/spot/ev028/index.html"},
+ {y:1982,side:"town",pre:1,ja:"国際劇場《こくさいげきじょう》が閉場《へいじょう》",en:"The Kokusai Theater closes",
+  d:"45年《ねん》の歴史《れきし》に幕《まく》。跡地《あとち》にホテルを建《た》てる計画《けいかく》が進《すす》みます。",d_en:"The theater closes after 45 years, and plans begin for a hotel on the site.",src:"ジャパンサーチ（ADEAC）",url:"https://jpsearch.go.jp/en/item/adeac-R100000094_I000120349_00"},
+ {y:1985,m:"9月",side:"hotel",ja:"浅草《あさくさ》ビューホテル 開業《かいぎょう》",en:"Asakusa View Hotel opens",
+  d:"国際劇場《こくさいげきじょう》の跡地《あとち》に、浅草《あさくさ》の新《あたら》しい目印《めじるし》として誕生《たんじょう》。",d_en:"Born on the site of the Kokusai Theater as a new landmark of Asakusa.",src:"宿泊予約サイトの施設紹介ほか（社内記録で開業日を確認）",chk:1},
+ {y:2005,m:"8月24日",side:"town",ja:"つくばエクスプレス開業《かいぎょう》・浅草駅《あさくさえき》ができる",en:"Tsukuba Express opens, with Asakusa Station",
+  d:"秋葉原《あきはばら》とつくばを結《むす》ぶ鉄道《てつどう》。浅草駅《あさくさえき》は国際通《こくさいどお》りの地下《ちか》、ホテルのすぐそばに。",d_en:"A new railway linking Akihabara and Tsukuba. Its Asakusa Station is right by the hotel.",src:"千葉県ホームページ",url:"https://www.pref.chiba.lg.jp/koukei/tetsudou/tsukuba.html"},
+ {y:2012,m:"4月20日",side:"town",ja:"浅草文化観光《あさくさぶんかかんこう》センターが新《あたら》しい建物《たてもの》に",en:"New Asakusa Culture Tourist Information Center",
+  d:"雷門《かみなりもん》の向《む》かいに建《た》つ、台東区《たいとうく》の観光案内所《かんこうあんないじょ》。上《うえ》の階《かい》から仲見世《なかみせ》とスカイツリーが見《み》えます。",d_en:"Taito City's tourist center opposite Kaminarimon. Its top floor overlooks Nakamise and the Skytree.",src:"JPSS ニュース（2012-04-23）",url:"https://www.jpss.jp/en/news/26/"},
+ {y:2012,m:"5月22日",side:"town",ja:"東京《とうきょう》スカイツリー開業《かいぎょう》",en:"Tokyo Skytree opens",
+  d:"隅田川《すみだがわ》の向《む》こう、墨田区押上《すみだくおしあげ》に。浅草《あさくさ》を訪《おとず》れる人《ひと》が大《おお》きく増《ふ》えました。",d_en:"Across the Sumida River in Oshiage. Many more visitors began to come to Asakusa.",src:"科学技術振興機構 サイエンスポータル",url:"https://scienceportal.jst.go.jp/newsflash/20120522_01/"},
+ {y:2015,m:"12月",side:"town",ja:"六区《ろっく》に「まるごとにっぽん」開業《かいぎょう》",en:"\"Marugoto Nippon\" opens in Rokku",
+  d:"日本各地《にほんかくち》の名産品《めいさんひん》を集《あつ》めた商業施設《しょうぎょうしせつ》。六区《ろっく》のにぎわいが戻《もど》り始《はじ》めます。",d_en:"A shopping complex of regional specialties from all over Japan, part of Rokku's revival.",src:"トラベル Watch",url:"https://travel.watch.impress.co.jp/docs/news/20150629_709350.html"},
+ {y:2020,m:"4月",side:"annex",ja:"アネックス六区《ろっく》の建物《たてもの》が完成《かんせい》",en:"The Annex Rokku building is completed",
+  d:"松竹《しょうちく》の「浅草六区松竹《あさくさろっくしょうちく》ビル」として竣工《しゅんこう》。国際劇場《こくさいげきじょう》を営《いとな》んだ松竹《しょうちく》とのご縁《えん》が、六区《ろっく》でふたたびつながります。",d_en:"Completed as Shochiku's Asakusa Rokku Shochiku Building, renewing the bond that began with the Kokusai Theater.",src:"松竹株式会社 発表資料（2020-05-11）",url:"https://www.shochiku.co.jp/wp-content/uploads/2020/05/20200511_02.pdf"},
+ {y:2020,side:"town",ja:"新型《しんがた》コロナウイルスの広《ひろ》がり",en:"The COVID-19 pandemic",
+  d:"観光客《かんこうきゃく》が大《おお》きく減《へ》り、祭《まつ》りや行事《ぎょうじ》も中止《ちゅうし》・縮小《しゅくしょう》に。別館《べっかん》の開業《かいぎょう》も延《の》びました。",d_en:"Visitors fell sharply and festivals were cancelled or scaled down. The Annex opening was postponed.",src:"一般的な出来事（社内の対応の記録を足す）",chk:1},
+ {y:2023,m:"3月18日",side:"annex",ja:"浅草《あさくさ》ビューホテル アネックス六区《ろっく》 開業《かいぎょう》",en:"Asakusa View Hotel Annex Rokku opens",
+  d:"浅草六区《あさくさろっく》の中心《ちゅうしん》に、2つ目《め》のホテルが誕生《たんじょう》。",d_en:"A second hotel opens in the heart of Asakusa Rokku.",src:"トラベルニュース traicy",url:"https://www.traicy.com/?p=261967"},
+ {y:2025,m:"12月",side:"hotel",ja:"28階《かい》バーラウンジとエグゼクティブフロアを改装《かいそう》",en:"28F bar lounge and Executive Floor renewed",
+  d:"",d_en:"",src:"ヒューリックホテルマネジメント 発表（財経新聞）",url:"https://zaikei.co.jp/releases/3222679/"},
+ {y:2026,side:"hotel",ja:"客室《きゃくしつ》のリニューアル",en:"Guest room renewal",
+  d:"公式《こうしき》サイトに「客室完全《きゃくしつかんぜん》リニューアル」のページ。スイートルーム・エグゼクティブルームと、28階《かい》のバーラウンジなどが新《あたら》しくなりました。範囲《はんい》と時期《じき》はホテルの記録《きろく》で確《たし》かめます。",d_en:"The official site introduces the renewed suites, Executive rooms and 28F bar lounge. Scope and dates to be confirmed with hotel records.",src:"浅草ビューホテル公式サイト「客室完全リニューアル」",url:"https://www.viewhotels.co.jp/asakusa/rooms/renewal.html",chk:1}
+];
+/* ===== 浅草案内：見どころ（x,y は略図の上の位置。正確な地図ではありません） ===== */
+const SPOTS = [
+ {no:1,cat:"便利",x:150,y:222,ja:"つくばエクスプレス 浅草駅《あさくさえき》",en:"Tsukuba Express Asakusa Sta.",d:"ホテルのすぐそば。秋葉原《あきはばら》まで乗《の》り換《か》えなし。",d_en:"Right by the hotel. Direct to Akihabara.",q:"つくばエクスプレス 浅草駅"},
+ {no:2,cat:"寺社",x:392,y:286,ja:"雷門《かみなりもん》",en:"Kaminarimon Gate",d:"浅草寺《せんそうじ》の表門《おもてもん》。大《おお》きな赤《あか》いちょうちんで有名《ゆうめい》。",d_en:"The outer gate of Senso-ji, famous for its huge red lantern.",q:"雷門 浅草"},
+ {no:3,cat:"買う",x:392,y:232,ja:"仲見世通《なかみせどお》り",en:"Nakamise Street",d:"雷門《かみなりもん》から宝蔵門《ほうぞうもん》へ続《つづ》く参道《さんどう》の商店街《しょうてんがい》。",d_en:"The shopping street leading from Kaminarimon to the temple.",q:"仲見世通り"},
+ {no:4,cat:"寺社",x:392,y:160,ja:"浅草寺《せんそうじ》",en:"Senso-ji Temple",d:"東京《とうきょう》でもっとも古《ふる》いお寺《てら》のひとつ。",d_en:"One of the oldest temples in Tokyo.",q:"浅草寺"},
+ {no:5,cat:"寺社",x:448,y:150,ja:"浅草神社《あさくさじんじゃ》",en:"Asakusa Shrine",d:"5月《がつ》の三社祭《さんじゃまつり》の中心《ちゅうしん》となる神社《じんじゃ》。",d_en:"The shrine at the heart of the Sanja Festival in May.",q:"浅草神社"},
+ {no:6,cat:"見る",x:300,y:120,ja:"浅草花《あさくさはな》やしき",en:"Hanayashiki Amusement Park",d:"昔《むかし》ながらの小《ちい》さな遊園地《ゆうえんち》。",d_en:"A small, old-fashioned amusement park.",q:"浅草花やしき"},
+ {no:7,cat:"見る",x:238,y:178,ja:"浅草六区《あさくさろっく》・浅草演芸《あさくさえんげい》ホール",en:"Rokku & Asakusa Engei Hall",d:"映画《えいが》と芸能《げいのう》の街《まち》。落語《らくご》などの寄席《よせ》を楽《たの》しめます。アネックス六区《ろっく》もここに。",d_en:"Asakusa's entertainment district. Enjoy rakugo and comedy. Annex Rokku is here.",q:"浅草演芸ホール"},
+ {no:8,cat:"便利",x:366,y:322,ja:"浅草文化観光《あさくさぶんかかんこう》センター",en:"Asakusa Culture Tourist Info Center",d:"台東区《たいとうく》の観光案内所《かんこうあんないじょ》。上《うえ》の階《かい》から仲見世《なかみせ》を見渡《みわた》せます。",d_en:"Taito City tourist center. The top floor overlooks Nakamise.",q:"浅草文化観光センター"},
+ {no:9,cat:"見る",x:532,y:330,ja:"吾妻橋《あづまばし》",en:"Azumabashi Bridge",d:"隅田川《すみだがわ》にかかる赤《あか》い橋《はし》。スカイツリーがよく見《み》えます。",d_en:"A red bridge over the Sumida River with a great view of the Skytree.",q:"吾妻橋"},
+ {no:10,cat:"見る",x:505,y:205,ja:"隅田公園《すみだこうえん》",en:"Sumida Park",d:"川沿《かわぞ》いの公園《こうえん》。春《はる》は桜《さくら》、夏《なつ》は花火《はなび》。",d_en:"Riverside park: cherry blossoms in spring, fireworks in summer.",q:"隅田公園 台東区"},
+ {no:11,cat:"買う",x:48,y:150,ja:"かっぱ橋道具街《ばしどうぐがい》",en:"Kappabashi Kitchen Town",d:"料理道具《りょうりどうぐ》や食品《しょくひん》サンプルの専門店《せんもんてん》が並《なら》ぶ通《とお》り。",d_en:"A street of kitchenware and food-sample shops.",q:"かっぱ橋道具街"},
+ {no:12,cat:"寺社",x:470,y:72,ja:"待乳山聖天《まつちやましょうでん》",en:"Matsuchiyama Shoden",d:"小高《こだか》い丘《おか》の上《うえ》のお寺《てら》。大根《だいこん》がお供《そな》え物《もの》。",d_en:"A temple on a small hill, known for daikon radish offerings.",q:"待乳山聖天"},
+ {no:13,cat:"便利",x:470,y:318,ja:"浅草駅《あさくさえき》（銀座線《ぎんざせん》・都営線《とえいせん》・東武線《とうぶせん》）",en:"Asakusa Sta. (Ginza, Toei, Tobu lines)",d:"雷門《かみなりもん》・吾妻橋《あづまばし》のそば。つくばエクスプレスの駅《えき》とは別《べつ》の場所《ばしょ》です。",d_en:"Near Kaminarimon. A different station from the Tsukuba Express one.",q:"浅草駅 銀座線"}
+];
+/* スタッフのおすすめ（見本）。本番では、社内のだれでも書き足せて全員に共有されます */
+const TIPS = [
+ {spot:4,who:"フロント（見本）",ja:"写真《しゃしん》を撮《と》りたいお客様《きゃくさま》には、人《ひと》の少《すく》ない朝早《あさはや》い時間《じかん》の浅草寺《せんそうじ》をおすすめしています。",en:"For guests who want photos, I suggest Senso-ji early in the morning when it's quiet."},
+ {spot:9,who:"コンシェルジュ（見本）",ja:"スカイツリーを眺《なが》めるなら、吾妻橋《あづまばし》の上《うえ》から。夕方《ゆうがた》がきれいです。",en:"For a view of the Skytree, try Azumabashi Bridge — lovely at dusk."},
+ {spot:11,who:"レストラン（見本）",ja:"料理《りょうり》が好《す》きなお客様《きゃくさま》には、かっぱ橋道具街《ばしどうぐがい》。包丁《ほうちょう》のお土産《みやげ》が人気《にんき》です。",en:"Guests who love cooking enjoy Kappabashi. Japanese knives are popular souvenirs."},
+ {spot:7,who:"宿泊部（見本）",ja:"雨《あめ》の日《ひ》は、浅草演芸《あさくさえんげい》ホールで寄席《よせ》を。日本語《にほんご》が分《わ》からなくても、雰囲気《ふんいき》を楽《たの》しめます。",en:"On rainy days, a rakugo show at Engei Hall — fun even without Japanese."}
+];
+
+/* ===================== 画面の言葉（日本語・ふりがな・英語） =====================
+   日本語は「漢字《よみ》」と書くと、ふりがなモードで漢字の上に読みが出ます。 */
+const T = {
+ notice:{ja:"社内閲覧用《しゃないえつらんよう》｜社外《しゃがい》への持《も》ち出《だ》し・転送《てんそう》はご遠慮《えんりょ》ください｜※デモ版《ばん》です。表示中《ひょうじちゅう》のデータはすべて見本《みほん》です（約《やく》1,900件《けん》）",en:"For hotel staff only | Please do not share outside the hotel | *Demo version. All data shown (about 1,900 items) are samples."},
+ site:{ja:"浅草《あさくさ》ビューホテル デジタルアーカイブ",en:"Asakusa View Hotel Digital Archives"},
+ sizeN:{ja:"標準《ひょうじゅん》",en:"Normal"}, sizeB:{ja:"大《おお》きい文字《もじ》",en:"Large text"},
+ nHome:{ja:"ホーム",en:"Home"}, nHist:{ja:"歴史《れきし》をたどる",en:"History"}, nGal:{ja:"写真《しゃしん》・動画《どうが》",en:"Photos & Videos"},
+ nDocs:{ja:"社内資料《しゃないしりょう》",en:"Documents"}, nStaff:{ja:"社員名簿《しゃいんめいぼ》",en:"Staff List"}, nRules:{ja:"使《つか》い方《かた》ときまり",en:"How to Use"},
+ heroH:{ja:"ホテルの歩《あゆ》みを、みんなの手《て》もとに。",en:"Our hotel's story, for everyone."},
+ heroP:{ja:"写真《しゃしん》・動画《どうが》・文章《ぶんしょう》・社内資料《しゃないしりょう》を、だれでも探《さが》して、見《み》て、ダウンロードして使《つか》えます。",en:"Anyone on the staff can search, view, download and use our photos, videos, texts and documents."},
+ phHome:{ja:"ことばで探す（例：開業、宴会場、改装、アネックス六区）",en:"Search (e.g. opening, banquet, renovation, Annex)"},
+ phWord:{ja:"ことばで探す",en:"Search"}, phStaff:{ja:"名前・ふりがな・部署で探す",en:"Search by name or department"},
+ find:{ja:"探《さが》す",en:"Search"},
+ cHist:{ja:"開業《かいぎょう》から現在《げんざい》まで。本館《ほんかん》とアネックス六区《ろっく》の出来事《できごと》を年表《ねんぴょう》で。",en:"From the opening to today: a timeline of the Main Building and Annex Rokku."},
+ cGal:{ja:"建物《たてもの》、客室《きゃくしつ》、宴会《えんかい》、行事《ぎょうじ》、スタッフの記録《きろく》。ダウンロードして使《つか》えます。",en:"Buildings, rooms, banquets, events and staff. Free to download."},
+ cDocs:{ja:"経理《けいり》、改装《かいそう》・修繕《しゅうぜん》、アネックス六区《ろっく》の建築《けんちく》、広報物《こうほうぶつ》など。",en:"Accounting, renovations, Annex Rokku construction, PR materials and more."},
+ cStaff:{ja:"創業時《そうぎょうじ》からのスタッフの記録《きろく》。歩《あゆ》みを支《ささ》えた人《ひと》たち。",en:"Records of our staff since the founding: the people behind our story."},
+ gHist:{ja:"年表《ねんぴょう》を見《み》る →",en:"See the timeline →"}, gGal:{ja:"写真《しゃしん》を探《さが》す →",en:"Find photos →"}, gDocs:{ja:"資料《しりょう》を探《さが》す →",en:"Find documents →"}, gStaff:{ja:"名簿《めいぼ》を見《み》る →",en:"See the list →"},
+ recent:{ja:"最近《さいきん》追加《ついか》したもの",en:"Recently added"},
+ lHist:{ja:"出来事《できごと》を年代順《ねんだいじゅん》に並《なら》べています。写真《しゃしん》をおすと、くわしい情報《じょうほう》とダウンロードが出《で》ます。",en:"Events in order of time. Click a photo for details and download."},
+ lGal:{ja:"社内《しゃない》のだれでもダウンロードできます。使《つか》うときは「使《つか》い方《かた》ときまり」の表記《ひょうき》を添《そ》えてください。",en:"All staff may download. When you use an item, please add the credit line (see How to Use)."},
+ lDocs:{ja:"原本《げんぽん》はホテルで保管《ほかん》し、ここにはデジタル版《ばん》を置《お》きます。「見《み》られる人《ひと》」が限《かぎ》られる資料《しりょう》には印《しるし》がついています。",en:"Originals are kept at the hotel; digital copies are here. Some documents are limited to certain people (see the mark)."},
+ lStaff:{ja:"創業時《そうぎょうじ》からのスタッフの記録《きろく》です。載《の》せるのは、本人《ほんにん》（またはご家族《かぞく》）の同意《どうい》がある人《ひと》・項目《こうもく》だけです。住所《じゅうしょ》・電話番号《でんわばんごう》などは載《の》せません。",en:"Our staff since the founding. Only people (or families) who agreed are listed. No addresses or phone numbers."},
+ sStaff:{ja:"※表示《ひょうじ》は見本《みほん》です。記入用《きにゅうよう》の表《ひょう》（社員名簿《しゃいんめいぼ》_記入用《きにゅうよう》.csv）に書《か》き込《こ》んだ内容《ないよう》を、ここに読《よ》み込《こ》む予定《よてい》です。",en:"*Sample data. Entries from the form (staff list CSV) will appear here."},
+ lRules:{ja:"気軽《きがる》に使《つか》ってもらうための、最小限《さいしょうげん》のきまりです（案《あん》。ホテルと相談《そうだん》して決《き》めます）。",en:"Simple rules so everyone can use the archive with ease (draft, to be decided with the hotel)."},
+ bothBld:{ja:"本館《ほんかん》・アネックス六区《ろっく》とも",en:"Both buildings"}, allEra:{ja:"すべての年代《ねんだい》",en:"All years"},
+ allType:{ja:"写真《しゃしん》・動画《どうが》・文章《ぶんしょう》",en:"All types"}, allBld:{ja:"建物《たてもの》すべて",en:"All buildings"}, allTheme:{ja:"テーマすべて",en:"All themes"},
+ allCat:{ja:"分類《ぶんるい》すべて",en:"All categories"}, allSt:{ja:"在籍《ざいせき》・退職《たいしょく》すべて",en:"Current & former"}, allDec:{ja:"入社《にゅうしゃ》の年代《ねんだい》すべて",en:"All joining years"},
+ thNo:{ja:"資料番号《しりょうばんごう》",en:"No."}, thTitle:{ja:"題名《だいめい》",en:"Title"}, thCat:{ja:"分類《ぶんるい》",en:"Category"}, thBld:{ja:"建物《たてもの》",en:"Building"}, thDate:{ja:"年月《ねんげつ》",en:"Date"},
+ thDept:{ja:"担当部署《たんとうぶしょ》",en:"Department"}, thLevel:{ja:"見《み》られる人《ひと》",en:"Who can view"}, thOrig:{ja:"原本《げんぽん》の場所《ばしょ》",en:"Original kept at"},
+ thStNo:{ja:"社員番号《しゃいんばんごう》",en:"Staff No."}, thName:{ja:"氏名《しめい》",en:"Name"}, thKana:{ja:"ふりがな",en:"Name (Japanese)"}, thIn:{ja:"入社《にゅうしゃ》",en:"Joined"}, thOut:{ja:"退職《たいしょく》",en:"Left"},
+ thSt:{ja:"在籍《ざいせき》",en:"Status"}, thCareer:{ja:"主《おも》な部署《ぶしょ》・役職《やくしょく》の移《うつ》り変《か》わり",en:"Departments & positions"}, thBld2:{ja:"勤《つと》めた建物《たてもの》",en:"Building"}, thMemo:{ja:"ひとこと・思《おも》い出《で》",en:"Memories"},
+ more:{ja:"くわしく",en:"Details"}, dl:{ja:"ダウンロード",en:"Download"}, credit:{ja:"表記《ひょうき》をコピー",en:"Copy credit"}, open:{ja:"を開《ひら》く",en:" open"},
+ none:{ja:"見《み》つかりませんでした。",en:"Nothing found."}, ken:{ja:"件《けん》",en:"items"}, nin:{ja:"人《にん》",en:"people"},
+ mId:{ja:"資料番号《しりょうばんごう》",en:"No."}, mBld:{ja:"建物《たてもの》",en:"Building"}, mDate:{ja:"年月日《ねんがっぴ》",en:"Date"}, mSub:{ja:"テーマ",en:"Theme"}, mBy:{ja:"作《つく》った人《ひと》・撮《と》った人《ひと》",en:"Made / taken by"},
+ mFrom:{ja:"提供者《ていきょうしゃ》",en:"Provided by"}, mOrig:{ja:"原本《げんぽん》の場所《ばしょ》",en:"Original kept at"}, mRights:{ja:"権利《けんり》・条件《じょうけん》",en:"Rights"}, mAdded:{ja:"登録日《とうろくび》",en:"Added"},
+ copied:{ja:"「写真提供：浅草ビューホテル」をコピーしました",en:"Copied: \"Photo courtesy of Asakusa View Hotel\""},
+ pdfMsg:{ja:"本番では、ここでファイルを開く・保存できます（見られる人の確認つき）",en:"In the finished site, the file opens here (after checking who can view it)."},
+ r1h:{ja:"ダウンロードした写真《しゃしん》・文章《ぶんしょう》を使《つか》うとき",en:"Using downloaded photos and texts"},
+ r1:{ja:"<ul><li>社内《しゃない》の資料《しりょう》、社内報《しゃないほう》、研修《けんしゅう》、館内《かんない》の掲示《けいじ》などに自由《じゆう》に使《つか》えます。</li><li>社外《しゃがい》に出《だ》すもの（ホームページ、SNS、取材《しゅざい》、印刷物《いんさつぶつ》）は、広報担当《こうほうたんとう》に一声《ひとこえ》かけてください。</li><li>添《そ》える表記《ひょうき》の例《れい》：「写真提供《しゃしんていきょう》：浅草《あさくさ》ビューホテル」</li><li>人《ひと》が写《うつ》っている写真《しゃしん》は、社外《しゃがい》に出《だ》す前《まえ》に、写《うつ》っている人《ひと》の了解《りょうかい》を確《たし》かめてください。</li></ul>",
+     en:"<ul><li>Free to use inside the hotel: internal documents, newsletters, training, notices in the hotel.</li><li>For anything outside the hotel (website, social media, press, printed matter), please ask the PR staff first.</li><li>Credit line: \"Photo courtesy of Asakusa View Hotel\"</li><li>If people appear in a photo, ask them before using it outside the hotel.</li></ul>"},
+ r2h:{ja:"「見《み》られる人《ひと》」の3段階《だんかい》",en:"Three levels of access"},
+ r2:{ja:"<ul><li><span class='tag'>全社員</span> だれでも見《み》られ、ダウンロードできます。</li><li><span class='tag b'>部署限り</span> 担当部署《たんとうぶしょ》の人《ひと》だけ（例《れい》：経理《けいり》の書類《しょるい》）。</li><li><span class='tag r'>管理者のみ</span> 個人情報《こじんじょうほう》や契約《けいやく》など。アーカイブ担当者《たんとうしゃ》と役員《やくいん》だけ。</li></ul>",
+     en:"<ul><li><span class='tag'>All staff</span> Anyone can view and download.</li><li><span class='tag b'>Department only</span> Only the department in charge (e.g. accounting papers).</li><li><span class='tag r'>Managers only</span> Personal data and contracts. Archive staff and executives only.</li></ul>"},
+ r3h:{ja:"資料《しりょう》を足《た》したいとき",en:"Adding new materials"},
+ r3:{ja:"<ol><li>原本《げんぽん》（紙《かみ》・写真《しゃしん》・ビデオなど）は捨《す》てずに、アーカイブ担当者《たんとうしゃ》へ。</li><li>「資料登録票《しりょうとうろくひょう》」に、題名《だいめい》・年月《ねんげつ》・写《うつ》っているもの・提供者《ていきょうしゃ》などを書《か》きます（わからない欄《らん》は「不明《ふめい》」でかまいません）。</li><li>担当者《たんとうしゃ》がデジタル化《か》して、ここに載《の》せます。</li></ol>",
+     en:"<ol><li>Do not throw away originals (paper, photos, videos). Bring them to the archive staff.</li><li>Fill in the registration form: title, date, what it shows, who provided it. \"Unknown\" is fine.</li><li>The archive staff will digitize it and add it here.</li></ol>"},
+ r4h:{ja:"一《ひと》つの資料《しりょう》につける情報《じょうほう》",en:"Information recorded for each item"},
+ r4:{ja:"<p style='margin:0'>資料番号《しりょうばんごう》／題名《だいめい》（日本語《にほんご》・英語《えいご》）／種類《しゅるい》／分類《ぶんるい》／建物《たてもの》／年月日《ねんがっぴ》／説明《せつめい》（日本語《にほんご》・英語《えいご》）／作《つく》った人《ひと》・撮《と》った人《ひと》／提供者《ていきょうしゃ》／原本《げんぽん》の保管場所《ほかんばしょ》／権利《けんり》・使《つか》い方《かた》の条件《じょうけん》／見《み》られる人《ひと》／登録日《とうろくび》</p>",
+     en:"<p style='margin:0'>No. / Title (Japanese & English) / Type / Category / Building / Date / Description (Japanese & English) / Made or taken by / Provided by / Where the original is kept / Rights / Who can view / Date added</p>"},
+ r5h:{ja:"資料番号《しりょうばんごう》について",en:"About item numbers"},
+ r5:{ja:"<ul><li>資料番号《しりょうばんごう》は、資料《しりょう》を一《ひと》つずつ見分《みわ》けるための通《とお》し番号《ばんごう》です。<b>覚《おぼ》える必要《ひつよう》はありません。</b></li><li>頭《あたま》の文字《もじ》は、<b>H</b>＝写真《しゃしん》・動画《どうが》・文章《ぶんしょう》、<b>D</b>＝社内資料《しゃないしりょう》です。</li><li>原本《げんぽん》の箱《はこ》や封筒《ふうとう》にも同《おな》じ番号《ばんごう》を貼《は》ります。サイトで見《み》つけた資料《しりょう》の原本《げんぽん》に、すぐたどり着《つ》けます。</li><li>「ことばで探《さが》す」に番号《ばんごう》を入《い》れると、その資料《しりょう》だけが出《で》ます。メールなどで資料《しりょう》を伝《つた》えるときにも便利《べんり》です。</li><li>一度《いちど》つけた番号《ばんごう》は、ほかの資料《しりょう》に使《つか》い回《まわ》しません。</li></ul>",
+     en:"<ul><li>Each item has a serial number to tell it apart. <b>You don't need to remember it.</b></li><li><b>H</b> = photos, videos and texts; <b>D</b> = documents.</li><li>The same number is put on the original's box or envelope, so you can find the original quickly.</li><li>Type a number in the search box to find that item. Handy when referring to an item in an email.</li><li>A number is never reused for another item.</li></ul>"},
+ mHome:{ja:"ホーム",en:"Home"}, mHist:{ja:"歴史《れきし》",en:"History"}, mGal:{ja:"写真《しゃしん》",en:"Photos"}, mDocs:{ja:"資料《しりょう》",en:"Docs"}, mStaff:{ja:"名簿《めいぼ》",en:"Staff"},
+ selPage:{ja:"このページを全部《ぜんぶ》選《えら》ぶ",en:"Select this page"}, selN:{ja:"件《けん》選《えら》んでいます",en:"selected"},
+ dlSel:{ja:"まとめてダウンロード",en:"Download all selected"}, clearSel:{ja:"選《えら》ぶのをやめる",en:"Clear"},
+ prev:{ja:"← 前《まえ》へ",en:"← Prev"}, next:{ja:"次《つぎ》へ →",en:"Next →"}, pick:{ja:"選《えら》ぶ",en:"Select"},
+ zipMsg:{ja:"まとめています…",en:"Preparing…"}, skipped:{ja:"件は表示しません（掲載の同意が「未」）",en:" hidden (no consent yet)"},
+ impH:{ja:"表《ひょう》から読《よ》み込《こ》む（資料登録票《しりょうとうろくひょう》・社員名簿《しゃいんめいぼ》）",en:"Import from a spreadsheet (CSV)"},
+ impP:{ja:"記入用《きにゅうよう》の表《ひょう》（CSV）を選《えら》ぶと、その中身《なかみ》がこのページに並《なら》びます。写真《しゃしん》のファイルは、このページと同《おな》じ場所《ばしょ》の files フォルダに、表《ひょう》の「ファイル名《めい》」どおりに入《い》れてください。",en:"Choose a filled-in form (CSV) and its rows appear on this site. Put photo files in the \"files\" folder next to this page, named as in the form."},
+
+ nTown:{ja:"浅草《あさくさ》とともに",en:"With Asakusa"}, nGuide:{ja:"浅草案内《あさくさあんない》",en:"Asakusa Guide"},
+ mGuide:{ja:"案内《あんない》",en:"Guide"},
+ cTown:{ja:"ホテルの歩《あゆ》みと、浅草《あさくさ》・台東区《たいとうく》の出来事《できごと》を、並《なら》べて読《よ》む年表《ねんぴょう》。",en:"The hotel's story side by side with the history of Asakusa and Taito City."},
+ gTown:{ja:"年表《ねんぴょう》を並《なら》べて見《み》る →",en:"See both timelines →"},
+ cGuide:{ja:"お客様《きゃくさま》に案内《あんない》する見《み》どころの略図《りゃくず》と、スタッフのおすすめ。印刷《いんさつ》してお渡《わた》しできます。",en:"A simple map of places to recommend to guests, with staff tips. Printable for guests."},
+ gGuide:{ja:"案内《あんない》を見《み》る →",en:"Open the guide →"},
+ lTown:{ja:"左《ひだり》がホテル、右《みぎ》が浅草《あさくさ》・台東区《たいとうく》。同《おな》じ年《とし》に、まちとホテルで何《なに》があったかが一目《ひとめ》でわかります。",en:"Left: the hotel. Right: Asakusa and Taito City. See what happened in the town and the hotel in the same year."},
+ tIntroH:{ja:"劇場《げきじょう》の跡地《あとち》から",en:"From a theater site"},
+ tIntro:{ja:"<p style='margin:0'>浅草《あさくさ》ビューホテルが建《た》つのは、かつて「東洋一《とうよういち》」とうたわれた国際劇場《こくさいげきじょう》の跡地《あとち》です。1985年《ねん》の開業《かいぎょう》から、ホテルは浅草《あさくさ》の移《うつ》り変《か》わりとともに歩《あゆ》んできました。2023年《ねん》には、同《おな》じく芸能《げいのう》の街《まち》・六区《ろっく》にアネックス六区《ろっく》が加《くわ》わりました。</p>",
+       en:"<p style='margin:0'>Asakusa View Hotel stands on the site of the Kokusai Theater, once called the finest in the East. Since opening in 1985, the hotel has grown together with Asakusa. In 2023, Annex Rokku joined it in Rokku, the historic entertainment district.</p>"},
+ tAge:{ja:"1985年《ねん》9月《がつ》の開業《かいぎょう》から数《かぞ》えた年数《ねんすう》です（2026年《ねん》9月《がつ》に41周年《しゅうねん》）。",en:"Years since the opening in September 1985 (41st anniversary in September 2026)."},
+ lgH:{ja:"浅草《あさくさ》ビューホテル（本館《ほんかん》）",en:"Asakusa View Hotel (Main)"}, lgA:{ja:"アネックス六区《ろっく》",en:"Annex Rokku"}, lgT:{ja:"浅草《あさくさ》・台東区《たいとうく》",en:"Asakusa & Taito City"},
+ colH:{ja:"<b>ホテル</b>HOTEL",en:"<b>Hotel</b>"}, colT:{ja:"<b>浅草《あさくさ》・台東区《たいとうく》</b>ASAKUSA",en:"<b>Asakusa</b>"},
+ preTag:{ja:"開業前《かいぎょうまえ》",en:"Before opening"}, chk:{ja:"社内記録《しゃないきろく》で確認《かくにん》",en:"To be checked"}, srcL:{ja:"出《で》どころ",en:"Source"},
+ sTown:{ja:"※まちの出来事《できごと》は公開《こうかい》されている資料《しりょう》で確《たし》かめたもの。ホテルの出来事《できごと》は、社内《しゃない》の記録《きろく》で日付《ひづけ》を確《たし》かめてから確定《かくてい》します。三社祭《さんじゃまつり》など、ホテルが関《かか》わった行事《ぎょうじ》を足《た》していきます。",en:"*Town events are checked against public sources. Hotel dates will be confirmed with the hotel's own records. Events the hotel took part in will be added."},
+ lGuide:{ja:"お客様《きゃくさま》に聞《き》かれることの多《おお》い見《み》どころを、略図《りゃくず》とあわせてまとめました。番号《ばんごう》をおすと、地図《ちず》と説明《せつめい》が光《ひか》ります。英語《えいご》に切《き》り替《か》えて印刷《いんさつ》すれば、海外《かいがい》のお客様《きゃくさま》にもそのままお渡《わた》しできます。",en:"Places guests often ask about, with a simple map. Tap a number to highlight it. Switch to English and print to hand it to overseas guests."},
+ allSpot:{ja:"すべての見《み》どころ",en:"All places"}, printG:{ja:"お客様用《きゃくさまよう》に印刷《いんさつ》",en:"Print for guests"},
+ printHint:{ja:"いまの言葉《ことば》（日本語《にほんご》／English）で印刷《いんさつ》されます",en:"Prints in the current language"},
+ mapCap:{ja:"※位置関係《いちかんけい》をつかむための略図《りゃくず》です。道順《みちじゅん》は「地図《ちず》で開《ひら》く」から地図《ちず》アプリでご確認《かくにん》ください。",en:"*A simple sketch map. For directions, use \"Open in Maps\"."},
+ openMap:{ja:"地図《ちず》で開《ひら》く",en:"Open in Maps"},
+ tipsH:{ja:"スタッフのおすすめ",en:"Staff tips"}, tipAddH:{ja:"おすすめを書《か》き足《た》す",en:"Add a tip"},
+ phWho:{ja:"お名前・部署（例：フロント 山田）",en:"Your name / department"}, phTip:{ja:"お客様にすすめていること、喜ばれたこと",en:"What you recommend to guests"},
+ tipAdd:{ja:"書《か》き足《た》す",en:"Add"}, noSpot:{ja:"（場所を選ぶ）",en:"(choose a place)"},
+ sTip:{ja:"※試作《しさく》では、書《か》いた内容《ないよう》はこの端末《たんまつ》の中《なか》だけに残《のこ》ります。本番《ほんばん》では社内《しゃない》の全員《ぜんいん》に共有《きょうゆう》され、季節《きせつ》ごとの行事《ぎょうじ》（三社祭《さんじゃまつり》・ほおずき市《いち》・羽子板市《はごいたいち》など）も載《の》せていきます。",en:"*In this prototype, tips are saved only on this device. In the finished site they are shared with all staff, along with seasonal events."},
+ tryH:{ja:"このデモで、お試《ため》しいただきたいこと",en:"Things to try in this demo"},
+ try1:{ja:"「写真《しゃしん》・動画《どうが》」で、ことばを入《い》れて探《さが》す（例《れい》：宴会《えんかい》、改装《かいそう》）",en:"Search in Photos & Videos (e.g. banquet, renovation)"},
+ try2:{ja:"写真《しゃしん》の左上《ひだりうえ》の□にチェックを入《い》れて、「まとめてダウンロード」",en:"Tick the box on several photos, then \"Download all selected\""},
+ try3:{ja:"「浅草《あさくさ》とともに」で、ホテルとまちの年表《ねんぴょう》を見比《みくら》べる",en:"Compare the hotel and town timelines in \"With Asakusa\""},
+ try4:{ja:"「浅草案内《あさくさあんない》」を English に切《き》り替《か》えて、お客様用《きゃくさまよう》に印刷《いんさつ》してみる",en:"Switch the Asakusa Guide to English and print it for guests"},
+ try5:{ja:"右上《みぎうえ》の「ふりがな」「English」「大《おお》きい文字《もじ》」をおしてみる",en:"Try the furigana, English and large-text buttons at the top"},
+ footer:{ja:"浅草《あさくさ》ビューホテル デジタルアーカイブ（社内閲覧用《しゃないえつらんよう》）　デモ版《ばん》 2026年《ねん》12月《がつ》",en:"Asakusa View Hotel Digital Archives (staff only) — demo version, December 2026"}
+};
+// データの中の決まった言葉（種類・建物・分類など）
+const V = {
+ "写真":["写真《しゃしん》","Photo"],"動画":["動画《どうが》","Video"],"文章":["文章《ぶんしょう》","Text"],
+ "本館":["本館《ほんかん》","Main Building"],"アネックス六区":["アネックス六区《ろっく》","Annex Rokku"],"両方":["両方《りょうほう》","Both"],
+ "建物":["建物《たてもの》","Buildings"],"宴会・婚礼":["宴会《えんかい》・婚礼《こんれい》","Banquets & Weddings"],"記念・式典":["記念《きねん》・式典《しきてん》","Ceremonies"],
+ "改装・修繕":["改装《かいそう》・修繕《しゅうぜん》","Renovation & Repair"],"建築":["建築《けんちく》","Construction"],"人・スタッフ":["人《ひと》・スタッフ","People & Staff"],"浅草と地域":["浅草《あさくさ》と地域《ちいき》","Asakusa & Community"],
+ "経理":["経理《けいり》","Accounting"],"建築（アネックス六区）":["建築《けんちく》（アネックス六区《ろっく》）","Construction (Annex Rokku)"],
+ "広報・印刷物":["広報《こうほう》・印刷物《いんさつぶつ》","PR & Print"],"営業・宴会":["営業《えいぎょう》・宴会《えんかい》","Sales & Banquets"],"社内報・人事":["社内報《しゃないほう》・人事《じんじ》","Newsletter & HR"],
+ "全社員":["全社員《ぜんしゃいん》","All staff"],"部署限り":["部署限《ぶしょかぎ》り","Department only"],"管理者のみ":["管理者《かんりしゃ》のみ","Managers only"],
+ "在籍":["在籍《ざいせき》","Current"],"ホテル所有":["ホテル所有《しょゆう》","Owned by the hotel"],"ホテル所有／人物写真":["ホテル所有《しょゆう》／人物写真《じんぶつしゃしん》","Owned by the hotel / people in photo"],"ホテル所有／人物映像":["ホテル所有《しょゆう》／人物映像《じんぶつえいぞう》","Owned by the hotel / people in video"],"撮影者に確認中":["撮影者《さつえいしゃ》に確認中《かくにんちゅう》","Checking with the photographer"],"退職":["退職《たいしょく》","Former"],
+ "経理部":["経理部《けいりぶ》","Accounting"],"施設課":["施設課《しせつか》","Facilities"],"総務部":["総務部《そうむぶ》","General Affairs"],"広報課":["広報課《こうほうか》","PR"],"宴会課":["宴会課《えんかいか》","Banquets"],"人事部":["人事部《じんじぶ》","HR"],
+ "寺社":["お寺《てら》・神社《じんじゃ》","Temples & Shrines"],"見る":["見《み》る・楽《たの》しむ","See & Enjoy"],"買う":["買《か》う","Shopping"],"便利":["駅《えき》・案内所《あんないじょ》","Stations & Info"]
+};
+
+/* ===================== ここから下は、ページの動き ===================== */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,x){try{localStorage.setItem(k,x)}catch(e){}}};
+let MODE = store.get("avh-mode")||"ja", SIZE = store.get("avh-size")||"n";
+const LV = {"全社員":"tag","部署限り":"tag b","管理者のみ":"tag r"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rb = s => MODE==="ruby" ? s.replace(/([一-龯々〇ヶ]+)《(.+?)》/g,"<ruby>$1<rt>$2</rt></ruby>") : s.replace(/《.+?》/g,"");
+const t = k => MODE==="en" ? T[k].en : rb(T[k].ja);
+const tp = k => MODE==="en" ? T[k].en : T[k].ja.replace(/《.+?》/g,"");   // ふりがな無し（入力欄・お知らせ用）
+const v = x => V[x] ? (MODE==="en" ? V[x][1] : rb(V[x][0])) : esc(x);
+const vp = x => V[x] ? (MODE==="en" ? V[x][1] : x) : x;
+const L = (o,k) => MODE==="en" && o[k+"_en"] ? esc(o[k+"_en"]) : esc(o[k]);
+const D = s => MODE==="en" && /記入|不明/.test(s) ? (/不明/.test(s)?"Unknown":"(to be filled in)") : esc(s);
+
+function img(a){ if(a.file&&a.type==="写真") return "files/"+encodeURIComponent(a.file); return ph(a) }
+function ph(a){
+  const mark = a.type==="動画"?"▶":a.type==="文章"?"文":"写";
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="${a.color}"/><rect x="14" y="14" width="572" height="372" fill="none" stroke="rgba(233,223,200,.45)"/><text x="300" y="190" font-size="70" fill="rgba(255,255,255,.35)" text-anchor="middle" font-family="serif">${mark}</text><text x="300" y="255" font-size="24" fill="#fff" text-anchor="middle" font-family="serif">${esc(a.title.replace("【見本】",""))}</text><text x="300" y="295" font-size="16" fill="rgba(255,255,255,.7)" text-anchor="middle" letter-spacing="4">SAMPLE</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+const bc = b => b==="アネックス六区"?"annex":b==="本館"?"honkan":"b";
+const byId = id => ARCHIVE.find(a=>a.id===id)||DOCS.find(d=>d.id===id);
+const SEL=new Set(); const PER=40, PG={}, SIG={}, CUR={};
+function pageOf(k,sig,n){ if(SIG[k]!==sig){SIG[k]=sig;PG[k]=1} const mx=Math.max(1,Math.ceil(n/PER)); PG[k]=Math.min(Math.max(1,PG[k]||1),mx); return PG[k] }
+function pager(k,p,n){ const mx=Math.ceil(n/PER); if(mx<=1) return ""; return `<button class="btn sm ghost" ${p<=1?"disabled":""} onclick="PG.${k}--;draw();scrollTo(0,0)">${t("prev")}</button><span>${p} / ${mx}</span><button class="btn sm ghost" ${p>=mx?"disabled":""} onclick="PG.${k}++;draw();scrollTo(0,0)">${t("next")}</button>` }
+function pick(id,on){ on?SEL.add(id):SEL.delete(id); updSel(); document.querySelectorAll(`[data-id="${id}"]`).forEach(e=>e.classList.toggle("sel",on)) }
+function pickPage(k){ (CUR[k]||[]).forEach(a=>SEL.add(a.id)); updSel(); draw() }
+function clearSel(){ SEL.clear(); updSel(); draw() }
+function updSel(){ $("sel-n").textContent=SEL.size; $("selbar").classList.toggle("on",SEL.size>0) }
+const ck = id => `<input type="checkbox" aria-label="select" ${SEL.has(id)?"checked":""} onclick="event.stopPropagation()" onchange="pick('${id}',this.checked)">`;
+function textOf(a){ return `${a.title}\n${a.title_en||""}\n${a.date}\n\n${a.desc||""}\n\n${a.text||""}\n\n資料番号：${a.id}\n写真提供：浅草ビューホテル` }
+async function dataOf(a){ // 1点分の中身（本物のファイルがあればそれ、なければ見本）
+  if(a.file){ try{ const r=await fetch("files/"+encodeURIComponent(a.file)); if(r.ok) return {name:a.id+"_"+a.file, data:new Uint8Array(await r.arrayBuffer())} }catch(e){} }
+  if(a.type==="写真"||a.type==="動画") return {name:`${a.id}.svg`, data:new TextEncoder().encode(decodeURIComponent(ph(a).split(",")[1]))};
+  return {name:`${a.id}.txt`, data:new TextEncoder().encode(textOf(a))};
+}
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1}return ~c>>>0}
+function makeZip(files){ // 圧縮なしのZIP（まとめて1つのファイルにする）
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  for(const f of files){const n=enc.encode(f.name),d=f.data,c=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+    parts.push(h,n,d);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,n.length,true);e.setUint32(42,off,true);
+    cd.push(e,n);off+=30+n.length+d.length}
+  const size=cd.reduce((x,y)=>x+y.byteLength,0),end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cd,end],{type:"application/zip"});
+}
+async function dlSel(){
+  const b=document.querySelector('#selbar .btn'),old=b.innerHTML; b.innerHTML=tp("zipMsg"); b.disabled=true;
+  const files=[]; for(const id of SEL){ const a=byId(id); if(a) files.push(await dataOf(a)) }
+  files.push({name:"一覧_list.csv",data:new TextEncoder().encode("\uFEFF資料番号,題名,年月日,建物\n"+[...SEL].map(id=>{const a=byId(id);return [a.id,a.title,a.date,a.bld].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")}).join("\n"))});
+  const d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  save(`浅草ビューホテル_アーカイブ_${ymd}_${SEL.size}件.zip`,makeZip(files)); b.innerHTML=old; b.disabled=false;
+}
+function itemCard(a){
+  return `<div class="item ${bc(a.bld)}${SEL.has(a.id)?" sel":""}" data-id="${a.id}"><label class="pick" title="${tp("pick")}">${ck(a.id)}</label><img src="${img(a)}" loading="lazy" onerror="this.onerror=null;this.src=ph(byId('${a.id}'))" onclick="openM('${a.id}')" alt="${esc(a.title)}">
+  <div class="body"><div><span class="tag">${v(a.type)}</span><span class="tag ${bc(a.bld)}">${v(a.bld)}</span></div>
+  <div class="t">${L(a,"title")}</div><div class="m">${D(a.date)}｜${v(a.sub)}</div>
+  <div class="acts"><button class="btn sm ghost" onclick="openM('${a.id}')">${t("more")}</button><button class="btn sm" onclick="dl('${a.id}')">${t("dl")}</button></div></div></div>`;
+}
+let openId=null;
+function openM(id){
+  openId=id; const a=byId(id);
+  $("m-media").innerHTML = a.file&&a.type==="動画" ? `<video controls preload="metadata" src="files/${encodeURIComponent(a.file)}"></video>` : `<img src="${img(a)}" onerror="this.onerror=null;this.src=ph(byId('${a.id}'))" alt="">`;
+  $("m-info").innerHTML=`<button class="x" onclick="closeM()" aria-label="close">×</button><span class="tag">${v(a.type)}</span><span class="${LV[a.level]}">${v(a.level)}</span>
+  <h3>${L(a,"title")}</h3><p style="font-size:15px;margin:8px 0">${L(a,"desc")}</p>
+  ${a.text?`<p style="font-size:14px;background:#f7f3e8;padding:10px 12px">${esc(a.text)}</p>`:""}
+  <dl><dt>${t("mId")}</dt><dd>${a.id}</dd><dt>${t("mBld")}</dt><dd>${v(a.bld)}</dd><dt>${t("mDate")}</dt><dd>${D(a.date)}</dd><dt>${t("mSub")}</dt><dd>${v(a.sub)}</dd>
+  <dt>${t("mBy")}</dt><dd>${D(a.by)}</dd><dt>${t("mFrom")}</dt><dd>${D(a.from)}</dd><dt>${t("mOrig")}</dt><dd>${D(a.orig)}</dd><dt>${t("mRights")}</dt><dd>${v(a.rights)}</dd><dt>${t("mAdded")}</dt><dd>${a.added}</dd></dl>
+  <button class="btn" onclick="dl('${a.id}')">${t("dl")}</button> <button class="btn ghost" onclick="copyCredit()">${t("credit")}</button>`;
+  $("modal").classList.add("on");
+}
+function closeM(){$("modal").classList.remove("on");openId=null}
+function save(name,blob){const u=URL.createObjectURL(blob);const l=document.createElement("a");l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
+function dl(id){ // 見本：仮の絵や文章を保存。本番は実際のファイルを渡す
+  const a=byId(id);
+  if(a.file){ const l=document.createElement("a"); l.href="files/"+encodeURIComponent(a.file); l.download=a.id+"_"+a.file; l.click(); return }
+  if(a.type==="文章"){save(`${a.id}_${a.title}.txt`,new Blob([`${a.title}\n${a.date}\n\n${a.desc}\n\n${a.text||""}\n\n写真提供：浅草ビューホテル`],{type:"text/plain"}))}
+  else{fetch(ph(a)).then(r=>r.blob()).then(b=>save(`${a.id}_${a.title}.svg`,b))}
+}
+function copyCredit(){navigator.clipboard&&navigator.clipboard.writeText(MODE==="en"?"Photo courtesy of Asakusa View Hotel":"写真提供：浅草ビューホテル");alert(tp("copied"))}
+function hit(o,q){if(!q)return true;q=q.toLowerCase();return Object.values(o).join(" ").toLowerCase().includes(q)||Object.values(o).some(x=>V[x]&&V[x][1].toLowerCase().includes(q))}
+const cnt = (n,k) => `<b>${n}</b> ${t(k)}`;
+
+function draw(){
+  const b=$("h-bld").value,e=$("h-era").value;
+  $("timeline").innerHTML=EVENTS.filter(x=>(!b||x.bld===b)&&(!e||Math.floor(x.era/10)*10==e)).sort((x,y)=>x.era-y.era).map(x=>
+   `<div class="ev ${bc(x.bld)}"><div class="when">${D(x.when)} <span class="tag ${bc(x.bld)}">${v(x.bld)}</span></div><h4>${L(x,"title")}</h4>${x.text?`<p>${L(x,"text")}</p>`:""}
+    <div class="thumbs">${x.ids.map(i=>`<img src="${img(byId(i))}" title="${esc(byId(i).title)}" onclick="openM('${i}')">`).join("")}</div></div>`).join("")||`<p>${t("none")}</p>`;
+  let q=$("g-q").value,ty=$("g-type").value,gb=$("g-bld").value,s=$("g-sub").value,gd=$("g-dec").value;
+  let r=ARCHIVE.filter(a=>hit(a,q)&&(!ty||a.type===ty)&&(!gb||a.bld===gb)&&(!s||a.sub===s)&&(!gd||Math.floor(a.era/10)*10==gd));
+  let p=pageOf("g",[q,ty,gb,s,gd].join("|"),r.length); CUR.g=r.slice((p-1)*PER,p*PER);
+  $("g-grid").innerHTML=CUR.g.map(itemCard).join("")||`<p>${t("none")}</p>`;$("g-count").innerHTML=cnt(r.length,"ken");$("g-pager").innerHTML=pager("g",p,r.length);
+  q=$("d-q").value;const c=$("d-cat").value,db=$("d-bld").value;
+  r=DOCS.filter(d=>hit(d,q)&&(!c||d.cat===c)&&(!db||d.bld===db));
+  p=pageOf("d",[q,c,db].join("|"),r.length); CUR.d=r.slice((p-1)*PER,p*PER);
+  $("d-body").innerHTML=CUR.d.map(d=>`<tr data-id="${d.id}" class="${SEL.has(d.id)?"sel":""}"><td class="ck">${ck(d.id)}</td><td>${d.id}</td><td class="wrap">${L(d,"title")}</td><td>${v(d.cat)}</td><td>${v(d.bld)}</td><td>${D(d.date)}</td><td>${v(d.dept)}</td><td><span class="${LV[d.level]}">${v(d.level)}</span></td><td>${D(d.orig)}</td>
+  <td><button class="btn sm" onclick="${d.file?`dlDoc('${d.id}')`:`alert(tp('pdfMsg'))`}">${d.fmt}${t("open")}</button></td></tr>`).join("")||`<tr><td colspan="10">${t("none")}</td></tr>`;
+  $("d-count").innerHTML=cnt(r.length,"ken");$("d-pager").innerHTML=pager("d",p,r.length);
+  q=$("s-q").value;const st=$("s-st").value,dc=$("s-dec").value,sb=$("s-bld").value;
+  r=STAFF.filter(p=>hit(p,q)&&(!st||p.st===st)&&(!dc||Math.floor(p.inY/10)*10==dc)&&(!sb||(p.bld||"").includes(sb)));
+  p=pageOf("s",[q,st,dc,sb].join("|"),r.length);
+  $("s-body").innerHTML=r.slice((p-1)*PER,p*PER).map(p=>`<tr><td>${p.no}</td><td>${MODE==="en"?esc(p.roma||p.name):(MODE==="ruby"?`<ruby>${esc(p.name)}<rt>${esc(p.kana)}</rt></ruby>`:esc(p.name))}</td><td>${MODE==="en"?esc(p.name):esc(p.kana)}</td><td>${D(p.in)}</td><td>${p.out?D(p.out):"—"}</td><td>${v(p.st)}</td><td class="wrap">${L(p,"career")}</td><td>${v(p.bld)}</td><td class="wrap">${L(p,"memo")}</td></tr>`).join("")||`<tr><td colspan="9">${t("none")}</td></tr>`;
+  $("s-count").innerHTML=cnt(r.length,"nin");$("s-pager").innerHTML=pager("s",p,r.length);
+  $("recent").innerHTML=ARCHIVE.filter(a=>!a.demo).slice(-4).reverse().map(itemCard).join("");
+  drawTown(); drawGuide();
+}
+
+/* ---- 浅草とともに・浅草案内 ---- */
+const wa = y => y>=2019 ? "令和"+(y===2019?"元":y-2018)+"年" : y>=1989 ? "平成"+(y===1989?"元":y-1988)+"年" : "昭和"+(y-1925)+"年";
+function tvCard(x){
+  const cls=x.side==="town"?"town":x.side==="annex"?"annex":"hotel";
+  return `<div class="tv ${cls}${x.pre?" pre":""}"><h4>${MODE==="en"?esc(x.en):rb(x.ja)}${x.chk?`<span class="chk">${t("chk")}</span>`:""}</h4>${(MODE==="en"?x.d_en:x.d)?`<p>${MODE==="en"?esc(x.d_en):rb(x.d)}</p>`:""}
+   <span class="src">${x.m?(MODE==="en"?"":esc(x.y+"年"+x.m)+"　"):""}${t("srcL")}：${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.src)}</a>`:esc(x.src)}</span></div>`}
+function drawTown(){
+  const now=new Date(), yrs=now.getFullYear()-1985-(now.getMonth()<8?1:0);
+  $("age").innerHTML=MODE==="en"?`${yrs}<small>years</small>`:`${yrs}<small>${rb("年《ねん》")}</small>`;
+  let h=`<div class="colh">${t("colH")}</div><div></div><div class="colh">${t("colT")}</div>`;
+  const ys=[...new Set(TOWN.map(x=>x.y))].sort((a,b)=>a-b);
+  ys.forEach((y,i)=>{const L=TOWN.filter(x=>x.y===y&&x.side!=="town"),R=TOWN.filter(x=>x.y===y&&x.side==="town"),g=`style="grid-row:${i+2}"`;
+    h+=`<div class="yr" ${g}>${y}<small>${MODE==="en"?(y<1985?t("preTag"):"Year "+(y-1985+1)):(y<1985?tp("preTag"):wa(y))}</small></div><div class="cell l" ${g}>${L.map(tvCard).join("")}</div><div class="cell r" ${g}>${R.map(tvCard).join("")}</div>`});
+  $("dual").innerHTML=h;
+}
+function mapSVG(sel){
+  const on=SPOTS.filter(s=>!sel||s.cat===sel);
+  const hotelLbl=MODE==="en"?"Asakusa View Hotel":"浅草ビューホテル", annexLbl=MODE==="en"?"Annex Rokku":"アネックス六区";
+  return `<svg viewBox="0 0 600 400" font-family="Hiragino Sans, sans-serif" role="img" aria-label="Asakusa map">
+  <rect width="600" height="400" fill="#f7f5ee"/>
+  <path d="M520,0 C500,90 545,170 520,250 C505,300 540,350 530,400 L600,400 L600,0Z" fill="#cfe0ea"/>
+  <text x="575" y="120" font-size="13" fill="#4a6c84" writing-mode="tb">${MODE==="en"?"Sumida River":"隅田川"}</text>
+  <g stroke="#d8d2bf" stroke-width="10" stroke-linecap="round" fill="none">
+   <line x1="150" y1="10" x2="150" y2="390"/><line x1="40" y1="300" x2="560" y2="300"/><line x1="48" y1="60" x2="48" y2="390"/><line x1="150" y1="140" x2="470" y2="140"/></g>
+  <line x1="392" y1="200" x2="392" y2="290" stroke="#e7c9a7" stroke-width="7"/>
+  <text x="160" y="392" font-size="11" fill="#8a826c">${MODE==="en"?"Kokusai-dori Ave.":"国際通り"}</text>
+  <text x="200" y="318" font-size="11" fill="#8a826c">${MODE==="en"?"Kaminarimon-dori Ave.":"雷門通り"}</text>
+  <rect x="356" y="120" width="72" height="70" rx="6" fill="#efe4cf" stroke="#d6c39a"/>
+  <rect x="112" y="186" width="30" height="46" rx="3" fill="#0f2540"/><text x="104" y="250" font-size="12" fill="#0f2540" text-anchor="middle" font-weight="bold">★ ${hotelLbl}</text>
+  <rect x="206" y="190" width="22" height="22" rx="3" fill="#222"/><text x="217" y="226" font-size="11" fill="#222" text-anchor="middle">${annexLbl}</text>
+  <path d="M520,300 L560,300" stroke="#b5402b" stroke-width="6"/>
+  <text x="592" y="276" font-size="11" fill="#4a6c84" text-anchor="end">${MODE==="en"?"→ Tokyo Skytree":"→ スカイツリー"}</text>
+  <text x="10" y="20" font-size="12" fill="#8a826c">N ↑</text>
+  ${on.map(s=>`<g class="pin" data-no="${s.no}" onclick="hiSpot(${s.no})"><circle cx="${s.x}" cy="${s.y}" r="11" fill="#0f2540" stroke="#fff" stroke-width="2"/><text x="${s.x}" y="${s.y+4}" font-size="11" fill="#fff" text-anchor="middle">${s.no}</text></g>`).join("")}
+  </svg>`}
+function hiSpot(n){document.querySelectorAll(".pin,.spot").forEach(e=>e.classList.toggle("on",+e.dataset.no===n));const el=document.querySelector(`.spot[data-no="${n}"]`);if(el&&innerWidth>860)el.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function myTips(){try{return JSON.parse(store.get("avh-tips")||"[]")}catch(e){return[]}}
+function addTip(){const tx=$("tp-text").value.trim();if(!tx)return;const a=myTips();a.unshift({spot:+$("tp-spot").value||0,who:$("tp-who").value.trim()||"—",ja:tx,en:tx,mine:1});store.set("avh-tips",JSON.stringify(a));$("tp-text").value="";draw()}
+function drawGuide(){
+  const sel=$("gd-cat").value;
+  $("map").innerHTML=mapSVG(sel);
+  $("spots").innerHTML=SPOTS.filter(s=>!sel||s.cat===sel).map(s=>`<div class="spot" data-no="${s.no}" onclick="hiSpot(${s.no})"><div class="no">${s.no}</div><h4>${MODE==="en"?esc(s.en):rb(s.ja)}<small>${v(s.cat)}</small></h4><p>${MODE==="en"?esc(s.d_en):rb(s.d)}</p>
+   <div class="links noprint"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t("openMap")} ↗</a></div></div>`).join("");
+  const nm=n=>{const s=SPOTS.find(x=>x.no===n);return s?(MODE==="en"?esc(s.en):rb(s.ja)):""};
+  $("tips").innerHTML=[...myTips(),...TIPS].map(x=>`<div class="tip">${x.spot?`<b>${x.spot}. ${nm(x.spot)}</b><br>`:""}${x.mine?esc(x.ja):(MODE==="en"?esc(x.en):rb(x.ja))}<div class="who">— ${esc(x.who)}</div></div>`).join("");
+  const ts=$("tp-spot");if(ts.dataset.mode!==MODE){ts.dataset.mode=MODE;ts.innerHTML=`<option value="">${tp("noSpot")}</option>`+SPOTS.map(s=>`<option value="${s.no}">${s.no}. ${MODE==="en"?esc(s.en):esc(s.ja.replace(/《.+?》/g,""))}</option>`).join("")}
+}
+function dlDoc(id){ const d=byId(id); const l=document.createElement("a"); l.href="files/"+encodeURIComponent(d.file); l.target="_blank"; l.click() }
+function applyLang(){
+  document.body.classList.toggle("en",MODE==="en");document.body.classList.toggle("ruby",MODE==="ruby");document.body.classList.toggle("big",SIZE==="big");
+  document.documentElement.lang = MODE==="en"?"en":"ja";
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.innerHTML = el.tagName==="OPTION"||el.closest(".notice")? tp(el.dataset.t) : t(el.dataset.t) });
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=tp(el.dataset.ph));
+  document.querySelectorAll("select option[value]").forEach(o=>{ if(o.value && !o.dataset.t){ o.textContent = o.dataset.dec ? (MODE==="en"? o.value+"s" : o.value+"年代") : vp(o.value) } });
+  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===MODE));
+  document.querySelectorAll("[data-size]").forEach(b=>b.classList.toggle("on",b.dataset.size===SIZE));
+  draw(); if(openId) openM(openId);
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;store.set("avh-mode",MODE);applyLang()});
+document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{SIZE=b.dataset.size;store.set("avh-size",SIZE);applyLang()});
+function fill(sel,vals,dec){const el=$(sel);[...el.options].forEach(o=>{if(o.value)o.remove()});vals.forEach(x=>{const o=document.createElement("option");o.value=x;if(dec)o.dataset.dec=1;el.appendChild(o)})}
+const uniq=a=>[...new Set(a)];
+const decs=a=>uniq(a.filter(y=>y>1800).map(y=>Math.floor(y/10)*10)).sort();
+function buildSelects(){
+  fill("h-era",decs(EVENTS.map(x=>x.era)),1);
+  fill("g-sub",uniq(ARCHIVE.map(a=>a.sub).filter(Boolean)));
+  fill("g-dec",decs(ARCHIVE.map(a=>a.era)),1);
+  fill("d-cat",uniq(DOCS.map(d=>d.cat).filter(Boolean)));
+  fill("s-dec",decs(STAFF.map(p=>p.inY)),1);
+  fill("gd-cat",uniq(SPOTS.map(s=>s.cat)));
+}
+buildSelects();
+
+/* ---- 表（CSV）から読み込む ---- */
+function parseCSV(tx){tx=tx.replace(/^\uFEFF/,"");const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<tx.length;i++){const c=tx[i];
+    if(q){if(c==='"'){if(tx[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true; else if(c===','){r.push(f);f=""}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&tx[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=""}
+    else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}
+  return rows.filter(x=>x.some(y=>y.trim()))}
+async function importCSV(file){
+  const rows=parseCSV(await file.text()),h=rows.shift()||[];
+  const g=(r,k)=>{const i=h.findIndex(x=>x.trim().startsWith(k));return i<0?"":(r[i]||"").trim()};
+  let na=0,nd=0,ns=0,skip=0;
+  if(h.some(x=>x.startsWith("社員番号"))){
+    rows.forEach(r=>{ if(g(r,"掲載の同意")==="未"){skip++;return}
+      STAFF.unshift({no:g(r,"社員番号"),name:g(r,"氏名"),kana:g(r,"ふりがな"),roma:g(r,"ローマ字"),in:g(r,"入社"),inY:parseInt(g(r,"入社"))||0,out:g(r,"退職"),st:(g(r,"在籍区分")||"在籍").replace("物故","退職"),career:g(r,"主な部署・役職の移り変わり"),career_en:g(r,"主な部署・役職（英語"),bld:g(r,"勤めた建物"),memo:g(r,"ひとこと・思い出"),memo_en:g(r,"ひとこと（英語")});ns++});
+  } else {
+    rows.forEach(r=>{const ty=g(r,"種類"),file=g(r,"ファイル名"),date=g(r,"年月日"),o={id:g(r,"資料番号"),title:g(r,"題名"),title_en:g(r,"題名（英語"),bld:g(r,"建物"),date,era:parseInt(date)||0,level:g(r,"見られる人")||"全社員",orig:g(r,"原本の保管場所"),file,added:g(r,"登録日")};
+      if(ty==="書類"){DOCS.unshift({...o,cat:g(r,"分類"),dept:g(r,"提供者"),fmt:(file.split(".").pop()||"PDF").toUpperCase()});nd++}
+      else{ARCHIVE.push({...o,type:ty||"写真",sub:g(r,"分類"),desc:g(r,"説明"),desc_en:g(r,"説明（英語"),by:g(r,"作った人"),from:g(r,"提供者"),rights:g(r,"権利"),color:"#6b6155"});na++}});
+  }
+  buildSelects(); applyLang();
+  alert(MODE==="en"?`Imported: ${na} photos/videos/texts, ${nd} documents, ${ns} staff`+(skip?`, ${skip}${T.skipped.en}`:""):`読み込みました：写真・動画・文章 ${na}件、社内資料 ${nd}件、社員 ${ns}人`+(skip?`（${skip}${T.skipped.ja.replace(/《.+?》/g,"")}）`:""));
+}
+
+function goSearch(e){e.preventDefault();$("g-q").value=$("q-home").value;go("gallery")}
+function go(p){location.hash=p}
+function route(){
+  const p=(location.hash||"#home").slice(1);
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+p));
+  draw();window.scrollTo(0,0);
+}
+addEventListener("scroll",()=>$("totop").classList.toggle("on",scrollY>500));
+addEventListener("hashchange",route);addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+applyLang();route();
+</script>
+</body>
+</html>
